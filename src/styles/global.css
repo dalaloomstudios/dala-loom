@@ -1,0 +1,239 @@
+@import '@fontsource-variable/geologica/full.css';
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+:root {
+  --wool: #f1f3ee;
+  --sky: #cfe0e6;
+  --haze: #e9efe9;
+  --pine: #0f3a2d;
+  --green: #1b684c;
+  --lime: #dff165;
+  --ink: #10211c;
+  --muted: #4c5c56;
+  --line: rgba(16, 33, 28, 0.16);
+
+  /* Thread colours: 3D and weave motifs only, never UI. */
+  --madder: #b23a2a;
+  --ochre: #d8a13a;
+  --indigo: #274b7a;
+
+  --content: 1280px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --column-gap: clamp(16px, 2.2vw, 32px);
+  --section: clamp(56px, 7.5vw, 112px);
+  --header-h: clamp(68px, 9vh, 92px);
+  --radius: 4px;
+  /* Dark grounds set this to var(--lime). */
+  --focus: var(--green);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--wool);
+  color: var(--ink);
+  font-family: 'Geologica Variable', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 350;
+  font-variation-settings: 'SHRP' 0;
+  line-height: 1.6;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  font-weight: 500;
+  font-variation-settings: 'SHRP' 100;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* The vw caps keep a long word inside a phone screen when text is enlarged. */
+h1 {
+  font-size: clamp(min(2.75rem, 20vw), 8.2vw, 7.5rem);
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: clamp(min(2.25rem, 12vw), 5vw, 4.5rem);
+}
+
+h3 {
+  font-size: clamp(1.625rem, 3vw, 2.75rem);
+}
+
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--content));
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  align-content: start;
+}
+
+.lede {
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+  line-height: 1.55;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--wool);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* A lime weft is drawn along the bottom edge on hover. */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 8px 24px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--pine);
+  color: var(--wool);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.button:hover::after,
+.button:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button span[aria-hidden] {
+  transition: translate 0.25s ease;
+}
+
+.button:hover span[aria-hidden] {
+  translate: 4px 0;
+}
+
+.button--lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.button--lime::after {
+  background: var(--green);
+}
+
+/* 3D stages (src/scene/stage.ts). The fallback stays until a frame has been drawn. */
+:where([data-stage]) {
+  position: relative;
+}
+
+:is([data-stage='live'], [data-stage='still']) > :is(img, svg, picture) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .site-header .bar-end,
+  .site-footer,
+  .skip-link {
+    display: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

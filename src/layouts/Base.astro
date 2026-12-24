@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { dictionary, localePath, locales, ogLocale, pageLocale, type Page } from '../i18n';
+
+interface Props {
+  page: Page;
+  title: string;
+  description?: string;
+}
+
+const { page, title, description } = Astro.props;
+const locale = pageLocale(page);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+
+const canonical =
+  page.kind === 'translated'
+    ? absolute(localePath(page.locale, page.route))
+    : page.kind === 'russianOnly'
+      ? absolute(page.path)
+      : undefined;
+const alternates =
+  page.kind === 'translated'
+    ? [
+        ...locales.map((other) => ({ hreflang: other as string, href: absolute(localePath(other, page.route)) })),
+        { hreflang: 'x-default', href: absolute(page.route) },
+      ]
+    : [];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {
+      page.kind === 'translated' &&
+        locales
+          .filter((other) => other !== locale)
+          .map((other) => <meta property="og:locale:alternate" content={ogLocale[other]} />)
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{dictionary[locale].nav.skip}</a>
+    <Header page={page} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+
+    {/* The language the visitor last read, so the Russian only policy can link back to it. */}
+    {
+      page.kind === 'translated' && (
+        <script is:inline>
+          try {
+            localStorage.setItem('dala-lang', document.documentElement.lang);
+          } catch {}
+        </script>
+      )
+    }
+    {
+      page.kind === 'russianOnly' && (
+        <script is:inline>
+          (() => {
+            let lang;
+            try {
+              lang = localStorage.getItem('dala-lang');
+            } catch {}
+            if (lang !== 'en' && lang !== 'kk') return;
+            const prefix = lang === 'en' ? '' : '/' + lang;
+            for (const link of document.querySelectorAll('a[data-localised]')) {
+              link.setAttribute('href', prefix + link.getAttribute('href').slice('/ru'.length));
+            }
+          })();
+        </script>
+      )
+    }
+  </body>
+</html>

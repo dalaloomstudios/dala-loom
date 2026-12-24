@@ -1,0 +1,150 @@
+---
+import { dictionary, localePath, POLICY_PATH, type Locale } from '../i18n';
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary[locale];
+---
+
+<footer id="contact" class="site-footer">
+  <div class="selvedge" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <p class="line">{t.footer.line}</p>
+    <a class="mail" href="mailto:admin@dalaloom.com">admin@dalaloom.com</a>
+    <nav aria-label={t.nav.footer}>
+      <a href={localePath(locale, '/')} data-localised>{t.nav.home}</a>
+      <a href={localePath(locale, '/apps/')} data-localised>{t.nav.apps}</a>
+      <a href={localePath(locale, '/apps/qrda/')} data-localised>QRda</a>
+      <a href={POLICY_PATH}>{t.footer.policy}</a>
+    </nav>
+    <div class="legal">
+      <BrandMark size={28} />
+      <span lang="ru">ТОО «Dala Loom», БИН 260840015544</span>
+      <span class="year">© 2026 Dala Loom</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --focus: var(--lime);
+    background: color-mix(in srgb, var(--pine), #000 24%);
+    color: var(--wool);
+  }
+  .selvedge {
+    height: 14px;
+    background:
+      linear-gradient(rgb(255 255 255 / 0.16), transparent 45%, rgb(0 0 0 / 0.34)),
+      repeating-linear-gradient(
+        90deg,
+        var(--madder) 0 22px,
+        transparent 22px 25px,
+        var(--ochre) 25px 37px,
+        transparent 37px 40px,
+        var(--wool) 40px 46px,
+        transparent 46px 49px,
+        var(--indigo) 49px 83px,
+        transparent 83px 86px,
+        var(--lime) 86px 92px,
+        transparent 92px 95px,
+        var(--green) 95px 131px,
+        transparent 131px 134px
+      );
+  }
+  .grid {
+    padding-block: clamp(48px, 5.5vw, 88px) 28px;
+    row-gap: 24px;
+  }
+  .line {
+    grid-column: 1 / span 9;
+    max-width: 14em;
+    margin: 0 0 clamp(0px, 1.5vw, 20px);
+    font-size: clamp(min(2.25rem, 12vw), 6vw, 5.25rem);
+    font-weight: 500;
+    font-variation-settings: 'SHRP' 100;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .mail {
+    grid-column: 1 / span 6;
+    align-self: start;
+    justify-self: start;
+    color: var(--lime);
+    font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    overflow-wrap: anywhere;
+  }
+  .mail:hover {
+    text-decoration-thickness: 3px;
+  }
+  /* Beside the line and the mail address. */
+  nav {
+    grid-column: 10 / -1;
+    grid-row: 1 / span 2;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nav a {
+    min-width: 44px;
+    min-height: 40px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.2s;
+  }
+  nav a:hover {
+    text-decoration-color: var(--lime);
+  }
+  a:active {
+    opacity: 0.75;
+  }
+  .legal {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: clamp(8px, 2vw, 28px);
+    padding-top: 20px;
+    border-top: 1px solid rgb(241 243 238 / 0.18);
+    color: #b4c4bc;
+    font-size: 0.875rem;
+  }
+  .year {
+    margin-left: auto;
+  }
+  @media (max-width: 899px) {
+    .line,
+    .mail,
+    nav {
+      grid-column: 1 / -1;
+    }
+    nav {
+      grid-row: auto;
+    }
+    nav a {
+      min-height: 44px;
+    }
+    /* Balancing strands "software" on its own line at phone widths. */
+    .line {
+      text-wrap: wrap;
+    }
+    .year {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>

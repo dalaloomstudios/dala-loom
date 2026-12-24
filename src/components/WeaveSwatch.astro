@@ -1,0 +1,72 @@
+---
+import { swatches, type ScrubbedName, type SwatchName } from '../lib/weave';
+
+type Props = { class?: string } & ({ name: ScrubbedName; scrubbed: true } | { name: SwatchName; scrubbed?: false });
+
+const { name, scrubbed = false, class: className } = Astro.props;
+const picks = swatches[name].drawdown.length;
+---
+
+{
+  scrubbed ? (
+    <div
+      class:list={['weave', 'weave--picks', className]}
+      style={`--picks:${picks}`}
+      aria-hidden="true"
+      data-weave
+    >
+      <img src={`/weave/${name}-warp.svg`} alt="" />
+      {Array.from({ length: picks }, (_, pick) => (
+        <span data-pick data-from-right={pick % 2 === 1 ? '' : undefined} style={`--pick:${pick}`}>
+          <i>
+            <img src={`/weave/${name}.svg`} alt="" />
+          </i>
+        </span>
+      ))}
+    </div>
+  ) : (
+    <img class:list={['weave', className]} src={`/weave/${name}.svg`} alt="" />
+  )
+}
+
+<style>
+  img.weave {
+    object-fit: cover;
+  }
+  /* One strip per pick over the bare warp. At rest the strips add up to the finished cloth. */
+  .weave--picks {
+    position: relative;
+    overflow: hidden;
+  }
+  .weave--picks > img {
+    width: 100%;
+    height: 100%;
+  }
+  span {
+    position: absolute;
+    left: 0;
+    top: calc(var(--pick) * 100% / var(--picks));
+    width: 100%;
+    height: calc(100% / var(--picks));
+    overflow: hidden;
+  }
+  i {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+  /* The whole cloth, shifted so this strip shows its own pick. An <img>, not a background:
+     a background image on a moving layer is repainted on every frame. */
+  i img {
+    position: absolute;
+    left: 0;
+    top: calc(var(--pick) * -100%);
+    width: 100%;
+    max-width: none;
+    height: calc(var(--picks) * 100%);
+  }
+  [data-near] span,
+  [data-near] i {
+    will-change: transform;
+  }
+</style>

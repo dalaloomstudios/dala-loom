@@ -1,0 +1,161 @@
+---
+import { dictionary, localePath, locales, pageLocale, policyLockedNote, type Page } from '../i18n';
+
+interface Props {
+  page: Page;
+}
+
+const { page } = Astro.props;
+const locale = pageLocale(page);
+const t = dictionary[locale];
+// The missing page has no counterpart, so it offers each language's home.
+const route = page.kind === 'translated' ? page.route : '/';
+---
+
+{
+  page.kind === 'russianOnly' ? (
+    <button type="button" class="lang-button" disabled title={policyLockedNote}>
+      {t.short}
+      <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" focusable="false">
+        <path d="M1 1l4 4 4-4" />
+      </svg>
+      <span class="visually-hidden">{policyLockedNote}</span>
+    </button>
+  ) : (
+    <details class="lang" data-lang-picker>
+      <summary class="lang-button">
+        <span class="visually-hidden">{t.nav.language}: </span>
+        {t.short}
+        <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" focusable="false">
+          <path d="M1 1l4 4 4-4" />
+        </svg>
+      </summary>
+      <ul>
+        {locales.map((other) => (
+          <li>
+            <a
+              href={localePath(other, route)}
+              hreflang={other}
+              lang={other}
+              aria-current={other === locale ? (page.kind === 'translated' ? 'page' : 'true') : undefined}
+            >
+              {dictionary[other].name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
+{
+  page.kind !== 'russianOnly' && (
+    <script is:inline>
+      (() => {
+        const picker = document.querySelector('[data-lang-picker]');
+        const close = () => (picker.open = false);
+        document.addEventListener('click', (event) => {
+          if (!picker.contains(event.target) || event.target.closest('a')) close();
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape' || !picker.open) return;
+          close();
+          picker.querySelector('summary').focus();
+        });
+        picker.addEventListener('focusout', (event) => {
+          if (event.relatedTarget && !picker.contains(event.relatedTarget)) close();
+        });
+        // A page restored from the back/forward cache would still show the list.
+        addEventListener('pageshow', close);
+      })();
+    </script>
+  )
+}
+
+<style>
+  .lang {
+    position: relative;
+  }
+  .lang-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgb(241 243 238 / 0.55);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 450;
+    line-height: 1;
+    list-style: none;
+    cursor: pointer;
+  }
+  .lang-button::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover,
+  .lang[open] summary {
+    border-color: var(--ink);
+    background: var(--wool);
+  }
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+  .lang[open] svg {
+    transform: rotate(180deg);
+  }
+  .lang-button:disabled {
+    background: rgb(16 33 28 / 0.06);
+    color: #66756f;
+    cursor: not-allowed;
+  }
+  ul {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    min-width: 10rem;
+    margin: 0;
+    padding: 4px 0;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--wool);
+    box-shadow: 0 16px 32px rgb(16 33 28 / 0.16);
+    list-style: none;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-left: 3px solid transparent;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+  @media (max-width: 479px) {
+    .lang-button {
+      gap: 4px;
+      padding: 0 6px;
+      border-color: transparent;
+      background: transparent;
+    }
+    .lang-button:disabled {
+      background: transparent;
+    }
+  }
+  a:hover {
+    background: var(--haze);
+  }
+  a[aria-current] {
+    border-left-color: var(--green);
+    font-weight: 500;
+  }
+  ul a:focus-visible {
+    outline-offset: -3px;
+  }
+</style>

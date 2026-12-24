@@ -1,0 +1,176 @@
+---
+import FlatQr from '../../../components/FlatQr.astro';
+import WeaveSwatch from '../../../components/WeaveSwatch.astro';
+import { dictionary, localePath, localeStaticPaths, type Locale } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary[locale].apps;
+---
+
+<Base page={{ kind: 'translated', locale, route: '/apps/' }} title={t.title} description={t.intro}>
+  <div class="wrap grid head">
+    <h1>{t.h1}</h1>
+    <p class="lede">{t.intro}</p>
+  </div>
+
+  <div class="wrap">
+    <article class="grid entry qrda">
+      <div class="entry-copy">
+        <h2><a href={localePath(locale, '/apps/qrda/')}>QRda</a></h2>
+        <p class="lede">{t.qrda}</p>
+        <span class="go" aria-hidden="true">→</span>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <WeaveSwatch name="apps-qrda" />
+        <div class="plate"><FlatQr locale={locale} /></div>
+      </div>
+    </article>
+
+    <article class="grid entry loom">
+      <div class="entry-copy">
+        <h2>{t.loom.h2}</h2>
+        <p class="lede">{t.loom.text}</p>
+        <p class="tag">{t.loom.tag}</p>
+      </div>
+      <div class="visual">
+        <WeaveSwatch name="apps-loom" />
+      </div>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(32px, 4.5vw, 72px) clamp(32px, 4vw, 60px);
+    align-items: end;
+    row-gap: 28px;
+  }
+  .head h1 {
+    grid-column: 1 / span 8;
+    margin: 0;
+  }
+  .head p {
+    grid-column: 9 / -1;
+    margin: 0;
+    color: var(--muted);
+  }
+  .entry {
+    position: relative;
+    padding-block: clamp(24px, 3vw, 44px);
+    border-top: 1px solid var(--line);
+    row-gap: 32px;
+  }
+  .entry-copy {
+    grid-column: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .entry h2 {
+    margin-bottom: 0.35em;
+  }
+  .entry p {
+    max-width: 24rem;
+    color: var(--muted);
+  }
+  .visual {
+    grid-column: 7 / -1;
+    position: relative;
+    aspect-ratio: 16 / 10;
+  }
+  .visual :global(.weave) {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+  }
+  .plate {
+    position: absolute;
+    top: 50%;
+    right: 9%;
+    width: 36%;
+    translate: 0 -50%;
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.38);
+    transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .plate :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* The heading link covers the whole row. */
+  .qrda h2 a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.12em;
+    transition: text-decoration-color 0.2s;
+  }
+  .qrda h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .qrda h2 a:focus-visible {
+    outline: none;
+  }
+  .qrda:has(a:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 6px;
+  }
+  .qrda:hover h2 a {
+    text-decoration-color: currentColor;
+  }
+  .qrda:hover .plate {
+    translate: 0 calc(-50% - 10px);
+  }
+  .go {
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-top: auto;
+    border-radius: var(--radius);
+    background: var(--pine);
+    color: var(--wool);
+    font-size: 1.375rem;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .qrda:hover .go {
+    background: var(--lime);
+    color: var(--ink);
+  }
+  .qrda:active .go {
+    transform: translateY(1px);
+  }
+  .loom .tag {
+    margin: auto 0 0;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 899px) {
+    .head h1,
+    .head p,
+    .entry-copy,
+    .visual {
+      grid-column: 1 / -1;
+    }
+    .visual {
+      order: -1;
+      aspect-ratio: 4 / 3;
+    }
+    .go,
+    .loom .tag {
+      margin-top: 8px;
+    }
+  }
+</style>

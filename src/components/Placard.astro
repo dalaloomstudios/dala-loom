@@ -1,0 +1,40 @@
+---
+import type { Locale } from '../i18n';
+import { qrFor } from '../lib/qr';
+import FlatQr from './FlatQr.astro';
+
+interface Props {
+  locale: Locale;
+  label: string;
+  story?: boolean;
+}
+
+const { locale, label, story = false } = Astro.props;
+---
+
+<div
+  class="placard"
+  data-stage="idle"
+  data-scene="placard"
+  data-matrix={qrFor(locale).matrix}
+  data-story={story ? '' : undefined}
+  role="img"
+  aria-label={label}
+>
+  <FlatQr locale={locale} class="placard-flat" />
+</div>
+
+<style>
+  .placard {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+  }
+  .placard > :global(.placard-flat) {
+    width: min(68%, 400px);
+    max-height: 80%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+</style>

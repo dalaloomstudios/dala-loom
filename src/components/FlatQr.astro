@@ -1,0 +1,25 @@
+---
+import type { Locale } from '../i18n';
+import { qrFor } from '../lib/qr';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { path, size } = qrFor(Astro.props.locale);
+
+const QUIET = 4;
+const side = size + QUIET * 2;
+---
+
+<svg
+  class={Astro.props.class}
+  viewBox={`${-QUIET} ${-QUIET} ${side} ${side}`}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect x={-QUIET} y={-QUIET} width={side} height={side} fill="var(--wool)"></rect>
+  <path d={path} fill="var(--ink)"></path>
+</svg>

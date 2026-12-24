@@ -1,0 +1,261 @@
+---
+import { localePath, POLICY_PATH } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import article from '../../../content/qrda-privacy.ru.html?raw';
+
+// Only attributes are added. The legal text is rendered exactly as written in the content file.
+const contents: { id: string; title: string }[] = [];
+const policy = article
+  .replace(/<(h[23])>(([\d.]+)\.\s[^<]*)<\/\1>/g, (_, tag, title, number) => {
+    const id = `s-${number.replaceAll('.', '-')}`;
+    if (tag === 'h2') contents.push({ id, title });
+    return `<${tag} id="${id}">${title}</${tag}>`;
+  })
+  // Focusable, so the keyboard can scroll a table that is wider than the screen.
+  .replaceAll('class="table-scroll"', 'class="table-scroll" tabindex="0" role="region" aria-label="Таблица"');
+---
+
+<Base
+  page={{ kind: 'russianOnly', path: POLICY_PATH }}
+  title="Политика конфиденциальности QRda | Dala Loom"
+  description="Политика ТОО «Dala Loom» в отношении сбора, обработки и защиты персональных данных в сервисе QRda."
+>
+  <div class="wrap grid head">
+    <p class="section-name"><a href={localePath('ru', '/apps/qrda/')} data-localised>QRda</a> · Правовая информация</p>
+    <h1>Политика конфиденциальности</h1>
+    <p class="lede">
+      Политика ТОО «Dala Loom» в отношении сбора, обработки и защиты персональных данных в сервисе QRda
+    </p>
+    <p class="version">Версия 2026-12-14, действует с 25 декабря 2026 года.</p>
+  </div>
+
+  <div class="wrap grid body">
+    <nav class="toc toc-wide" aria-labelledby="toc-title">
+      <p id="toc-title">Содержание</p>
+      <ul>
+        {contents.map(({ id, title }) => (<li><a href={`#${id}`}>{title}</a></li>))}
+      </ul>
+    </nav>
+    <details class="toc toc-narrow">
+      <summary>Содержание</summary>
+      <ul>
+        {contents.map(({ id, title }) => (<li><a href={`#${id}`}>{title}</a></li>))}
+      </ul>
+    </details>
+    <article data-policy set:html={policy} />
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(24px, 4vw, 64px) clamp(32px, 3.5vw, 48px);
+  }
+  .head > * {
+    grid-column: 1 / -1;
+  }
+  .section-name {
+    margin-bottom: 20px;
+    color: var(--muted);
+  }
+  .section-name a {
+    display: inline-block;
+    padding-block: 10px;
+  }
+  h1 {
+    font-size: clamp(2rem, 6.4vw, 6rem);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .head .lede {
+    max-width: 44rem;
+  }
+  .version {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .body {
+    padding-bottom: var(--section);
+    align-items: start;
+  }
+  .toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .toc a {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    padding-block: 5px;
+    color: var(--muted);
+    line-height: 1.35;
+    text-decoration-color: transparent;
+  }
+  .toc a:hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+  }
+  .toc-wide {
+    grid-column: 1 / span 3;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100svh - 48px);
+    overflow-y: auto;
+    padding: 20px 8px 4px 0;
+    border-top: 1px solid var(--ink);
+    font-size: 0.875rem;
+  }
+  .toc-wide > p {
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .toc-narrow {
+    display: none;
+  }
+
+  article {
+    grid-column: 5 / -1;
+    min-width: 0;
+    max-width: 52rem;
+    padding-top: 20px;
+    border-top: 1px solid var(--ink);
+    overflow-wrap: break-word;
+  }
+  article :global(:is(h2, h3)) {
+    scroll-margin-top: 24px;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  article :global(h2) {
+    margin: 2.4em 0 0.8em;
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  }
+  article :global(h2:first-child) {
+    margin-top: 0;
+  }
+  article :global(h3) {
+    margin: 2em 0 0.7em;
+    font-size: 1.25rem;
+  }
+  article :global(:is(ol, ul)) {
+    margin: 0 0 1.25em;
+    padding-left: 1.4em;
+  }
+  article :global(li) {
+    margin-bottom: 0.45em;
+  }
+  article :global(li::marker) {
+    color: var(--green);
+  }
+  article :global(strong) {
+    font-weight: 600;
+  }
+  article :global(a) {
+    color: var(--green);
+  }
+  article :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+  /* The shadow shows only while there is more table to the right. */
+  article :global(.table-scroll) {
+    margin: 0.5em 0 2em;
+    overflow-x: auto;
+    background:
+      linear-gradient(to left, var(--wool) 40%, transparent) right / 48px 100% no-repeat local,
+      linear-gradient(to left, rgb(16 33 28 / 0.16), transparent) right / 20px 100% no-repeat scroll;
+  }
+  article :global(table:has(th:nth-child(3))) {
+    min-width: 34rem;
+  }
+  article :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  article :global(:is(th, td)) {
+    padding: 12px 16px 12px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  article :global(th) {
+    border-bottom-color: var(--ink);
+    font-weight: 600;
+  }
+  article :global(td:first-child:not(:only-child)) {
+    font-weight: 450;
+  }
+
+  @media (max-width: 999px) {
+    .toc-wide {
+      display: none;
+    }
+    .toc-narrow {
+      display: block;
+      grid-column: 1 / -1;
+      margin-bottom: 40px;
+      border-block: 1px solid var(--ink);
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    /* Safari draws its own triangle, which would take a place in the flex row. */
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: '+';
+      font-size: 1.5rem;
+      font-weight: 300;
+    }
+    details[open] summary::after {
+      content: '−';
+    }
+    .toc-narrow ul {
+      padding-bottom: 12px;
+    }
+    .toc-narrow a {
+      min-height: 44px;
+    }
+    article {
+      grid-column: 1 / -1;
+      border-top: 0;
+      padding-top: 0;
+    }
+  }
+
+  @media print {
+    h1 {
+      font-size: 24pt;
+    }
+    .toc {
+      display: none !important;
+    }
+    article {
+      grid-column: 1 / -1;
+      max-width: none;
+      font-size: 10pt;
+    }
+    article :global(.table-scroll) {
+      overflow: visible;
+      background: none;
+    }
+    article :global(table) {
+      min-width: 0 !important;
+      font-size: 9pt;
+    }
+    article :global(:is(tr, li)) {
+      break-inside: avoid;
+    }
+    article :global(:is(h2, h3)) {
+      break-after: avoid;
+    }
+  }
+</style>

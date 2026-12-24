@@ -1,0 +1,227 @@
+---
+import Placard from '../../../../components/Placard.astro';
+import { dictionary, localeStaticPaths, POLICY_PATH, type Locale } from '../../../../i18n';
+import Base from '../../../../layouts/Base.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary[locale].qrda;
+// The step headings are sized so the longest one still fits its column.
+const longestStep = Math.max(...t.steps.map(([title]) => title.length));
+---
+
+<Base page={{ kind: 'translated', locale, route: '/apps/qrda/' }} title={t.title} description={t.description}>
+  <div class="wrap grid hero">
+    <h1>{t.h1}</h1>
+    <p class="lede">{t.intro}</p>
+    <dl>
+      {
+        t.facts.map(([term, detail]) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <div class="wrap grid routine">
+    <h2>{t.routine.h2}</h2>
+    <p class="lede">{t.routine.text}</p>
+  </div>
+
+  <section class="story" data-story-section>
+    <div class="wrap grid">
+      <div class="story-visual" data-story-visual>
+        <Placard locale={locale} story label={t.label} />
+      </div>
+      <div class="story-steps" style={`--longest:${longestStep}`}>
+        {
+          t.steps.map(([title, text]) => (
+            <div class="step" data-step>
+              <h3>{title}</h3>
+              <p class="lede">{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap grid privacy">
+    <p>{t.privacy.text}</p>
+    <a class="button" href={POLICY_PATH}>{t.privacy.cta} <span aria-hidden="true">→</span></a>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(32px, 4.5vw, 72px) var(--section);
+    row-gap: 40px;
+  }
+  .hero h1 {
+    grid-column: 1 / span 10;
+    max-width: 8.6em;
+    margin: 0 0 clamp(0px, 1vw, 16px);
+  }
+  .hero > p {
+    grid-column: 1 / span 5;
+    margin: 0;
+  }
+  dl {
+    grid-column: 7 / -1;
+    margin: 0;
+  }
+  /* 2 to 3 columns, stacked only when enlarged text leaves a word no room. */
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: baseline;
+    padding-block: 18px;
+    border-top: 1px solid var(--line);
+  }
+  dl div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    flex: 2 1 0;
+    color: var(--muted);
+  }
+  dd {
+    flex: 3 1 0;
+    margin: 0;
+    font-size: clamp(1.0625rem, 0.9rem + 0.6vw, 1.375rem);
+    font-weight: 450;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+
+  .routine {
+    align-items: end;
+    row-gap: 24px;
+    padding-bottom: clamp(48px, 5.5vw, 88px);
+  }
+  .routine h2 {
+    grid-column: 1 / span 7;
+    margin: 0;
+  }
+  .routine p {
+    grid-column: 9 / -1;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .story {
+    --focus: var(--lime);
+    background: var(--pine);
+    color: var(--wool);
+  }
+  .story-visual {
+    grid-column: 6 / -1;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 10svh;
+    height: 80svh;
+    padding-block: 24px;
+  }
+  .story-steps {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    container-type: inline-size;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80svh;
+  }
+  .step h3 {
+    margin-bottom: 0.3em;
+    font-size: clamp(2.25rem, min(7vw, 165cqi / var(--longest)), 6.5rem);
+    transition: color 0.3s;
+  }
+  .step p {
+    max-width: 22rem;
+    margin: 0;
+    transition: color 0.3s;
+  }
+  .step h3::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 6px;
+    margin-top: 0.22em;
+    background: var(--lime);
+    transition: opacity 0.3s;
+  }
+  .step:global([data-inactive]) {
+    color: #9db3a8;
+  }
+  .step:global([data-inactive]) h3::after {
+    opacity: 0;
+  }
+
+  .privacy {
+    align-items: center;
+    row-gap: 32px;
+    padding-block: var(--section);
+  }
+  .privacy p {
+    grid-column: 1 / span 7;
+    margin: 0;
+    font-size: clamp(1.375rem, 2.4vw, 2.125rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
+  }
+  .privacy .button {
+    grid-column: 9 / -1;
+    justify-self: end;
+  }
+
+  /* The script's `stacked` query must match this breakpoint. */
+  @media (max-width: 899px) {
+    .hero h1,
+    .hero > p,
+    dl,
+    .routine h2,
+    .routine p,
+    .privacy p,
+    .privacy .button {
+      grid-column: 1 / -1;
+    }
+    .privacy .button {
+      justify-self: start;
+    }
+    .story .grid {
+      display: block;
+    }
+    .story-visual {
+      z-index: 1;
+      top: 0;
+      height: 42svh;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-block: 12px;
+      border-bottom: 1px solid rgb(241 243 238 / 0.18);
+      background: var(--pine);
+    }
+    .step {
+      min-height: 46svh;
+    }
+    .step h3 {
+      font-size: clamp(2.25rem, min(14vw, 165cqi / var(--longest)), 5rem);
+    }
+  }
+</style>
+
+<script>
+  import '../../../../scripts/qrda';
+</script>

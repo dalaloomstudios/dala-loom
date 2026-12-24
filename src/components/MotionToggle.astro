@@ -1,0 +1,70 @@
+---
+import { dictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { pause, play } = dictionary[Astro.props.locale].motion;
+---
+
+{/* Rendered hidden: the script reveals it, so it never shows without JavaScript. */}
+<button
+  type="button"
+  class:list={['motion-toggle', Astro.props.class]}
+  data-motion-toggle
+  data-allowed="true"
+  data-pause={pause}
+  data-play={play}
+  aria-label={pause}
+  title={pause}
+  hidden
+>
+  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+    <path class="pause" d="M2 1h3v10H2zM7 1h3v10H7z"></path>
+    <path class="play" d="M2 1l9 5-9 5z"></path>
+  </svg>
+</button>
+
+<style>
+  /* Faint, so it covers little of the animation. Still 3:1 for the icon over the palest cloth. */
+  .motion-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: rgb(16 33 28 / 0.45);
+    color: var(--wool);
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  /* A scene that failed has nothing to pause. */
+  .motion-toggle[hidden],
+  :global([data-stage='failed']) ~ .motion-toggle {
+    display: none;
+  }
+  .motion-toggle:hover,
+  .motion-toggle:focus-visible {
+    background: rgb(16 33 28 / 0.62);
+  }
+  .motion-toggle:active {
+    transform: translateY(1px);
+  }
+  svg {
+    fill: currentColor;
+    filter: drop-shadow(0 0 2px rgb(16 33 28 / 0.7));
+  }
+  [data-allowed='true'] .play,
+  [data-allowed='false'] .pause {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-toggle {
+      display: none;
+    }
+  }
+</style>

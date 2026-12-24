@@ -1,0 +1,123 @@
+---
+import { dictionary, localePath, pageLocale, type Page, type Route } from '../i18n';
+import BrandMark from './BrandMark.astro';
+import LanguagePicker from './LanguagePicker.astro';
+
+interface Props {
+  page: Page;
+}
+
+const { page } = Astro.props;
+const locale = pageLocale(page);
+const t = dictionary[locale];
+const path = page.kind === 'translated' ? page.route : page.kind === 'russianOnly' ? page.path : undefined;
+const current = (route: Route) => {
+  if (path === route) return 'page';
+  return route !== '/' && path?.startsWith(route) ? 'true' : undefined;
+};
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={localePath(locale, '/')} data-localised><BrandMark />Dala Loom</a>
+    <div class="bar-end">
+      <nav aria-label={t.nav.main}>
+        <a class="home" href={localePath(locale, '/')} aria-current={current('/')} data-localised>{t.nav.home}</a>
+        <a href={localePath(locale, '/apps/')} aria-current={current('/apps/')} data-localised>{t.nav.apps}</a>
+        <a href="#contact">{t.nav.contact}</a>
+      </nav>
+      <LanguagePicker page={page} />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 2;
+  }
+  /* The bar and the nav wrap when enlarged text no longer fits on one line. */
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 12px;
+    min-height: var(--header-h);
+    padding-block: 8px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .bar-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(6px, 2.4vw, 36px);
+    margin-left: auto;
+  }
+  .brand {
+    gap: 10px;
+    font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+    font-weight: 600;
+    font-variation-settings: 'SHRP' 100;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+  .brand :global(svg) {
+    flex: none;
+    width: clamp(26px, 8vw, 32px);
+    height: auto;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(2px, 2.4vw, 36px);
+    font-size: 0.9375rem;
+    font-weight: 450;
+  }
+  nav a {
+    justify-content: center;
+    min-width: 44px;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.55em;
+    transition: text-decoration-color 0.2s;
+  }
+  nav a:hover {
+    text-decoration-color: currentColor;
+  }
+  nav a[aria-current] {
+    text-decoration-color: var(--green);
+  }
+  nav a:active {
+    color: var(--green);
+  }
+  /* One row on phones: the brand already links home, and the labels are longer in Russian and Kazakh. */
+  @media (max-width: 479px) {
+    .bar {
+      column-gap: 8px;
+    }
+    .brand {
+      gap: 6px;
+      font-size: 1rem;
+    }
+    .bar-end {
+      gap: 6px;
+      /* The picker's own padding reaches into the gutter, so its chevron lines up with the content. */
+      margin-right: -6px;
+    }
+    nav {
+      gap: 12px;
+      font-size: clamp(0.8125rem, 3.6vw, 0.875rem);
+    }
+    nav .home {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,113 @@
+{
+  "en": {
+    "name": "English", "short": "Eng",
+    "nav": { "home": "Home", "apps": "Apps", "contact": "Contact", "main": "Main", "footer": "Footer", "skip": "Skip to content", "language": "Language" },
+    "motion": { "pause": "Pause motion", "play": "Play motion" },
+    "footer": { "line": "Building useful software for Kazakhstan.", "policy": "QRda privacy policy" },
+    "home": {
+      "title": "Dala Loom | Software for Kazakhstan",
+      "description": "Dala Loom builds useful, dependable software systems for Kazakhstan.",
+      "h1": "Software with a\u00a0sense of place.",
+      "cta": "Explore our apps",
+      "why": { "lead": "Why Dala Loom?", "text": "Dala is Kazakh for steppe, and a loom is the frame that cloth is woven on. We weave the separate threads of a working day into clear, practical software for people and organizations in Kazakhstan." },
+      "work": { "h2": "Thoughtful systems, close to the ground.", "intro": "We make technology that respects local realities and turns complex operations into calm, reliable experiences." },
+      "values": [
+        { "title": "Useful by default", "text": "We start with real workflows, then remove friction until the essential path feels obvious." },
+        { "title": "Local context matters", "text": "Language, infrastructure, organizations, and daily rhythms inform how our products are made." },
+        { "title": "Trust is a feature", "text": "Clear communication and considered data practices are part of every product, not an afterthought." }
+      ],
+      "band": { "h2": "Made for the moments that keep work moving.", "text": "QRda helps organizations record and verify cafeteria activity with a focused mobile app and operational dashboard.", "cta": "See QRda", "label": "QR code that opens the QRda page" }
+    },
+    "apps": {
+      "title": "Apps | Dala Loom", "h1": "Apps made to be useful.",
+      "intro": "We build focused software that makes day-to-day work simpler for organizations in Kazakhstan.",
+      "qrda": "A QR-based workplace tool for recording and verifying cafeteria activity.",
+      "loom": { "h2": "In the loom", "text": "Dala Loom is developing more systems for the practical needs of Kazakhstan’s organizations.", "tag": "More to come" }
+    },
+    "qrda": {
+      "title": "QRda | Dala Loom", "description": "QRda is a QR-based tool for workplace cafeteria operations.",
+      "h1": "Keep the daily flow moving.",
+      "intro": "QRda is a focused mobile and web system for recording and verifying cafeteria activity in the workplace.",
+      "facts": [["Designed for", "Organizations and their teams"], ["Core interaction", "Secure QR-code scanning"], ["Built for", "Workplaces in Kazakhstan"]],
+      "routine": { "h2": "A small tool for an important routine.", "text": "QRda supports the moments behind a working cafeteria: authenticated access, QR scanning, verification, and a clear outcome for the employee." },
+      "steps": [["Scan", "Use the device camera to read a QR code quickly and accurately."], ["Verify", "Send only the information needed to confirm the activity securely."], ["Record", "Give organizations a dependable operational record of the event."]],
+      "label": "Illustration of a QR code being scanned, verified and recorded",
+      "privacy": { "text": "Privacy is part of how QRda is designed. The policy explains what information the app uses, why it is used, and how to ask questions or request deletion.", "cta": "QRda privacy policy (in Russian)" }
+    },
+    "lost": "This page does not exist."
+  },
+  "ru": {
+    "name": "Русский", "short": "Рус",
+    "nav": { "home": "Главная", "apps": "Продукты", "contact": "Контакты", "main": "Основное меню", "footer": "Меню внизу страницы", "skip": "Перейти к содержанию", "language": "Язык", "locked": "Политика доступна только на русском языке" },
+    "motion": { "pause": "Остановить анимацию", "play": "Включить анимацию" },
+    "footer": { "line": "Делаем полезные программы для Казахстана.", "policy": "Политика конфиденциальности QRda" },
+    "home": {
+      "title": "Dala Loom | Программы для Казахстана",
+      "description": "Dala Loom создаёт полезные и надёжные программные системы для Казахстана.",
+      "h1": "Софт, который соткан\u00a0здесь.",
+      "cta": "Наши продукты",
+      "why": { "lead": "Почему Dala Loom?", "text": "«Дала» по-казахски означает «степь», а loom по-английски означает «ткацкий станок». Из отдельных нитей рабочего дня мы ткём понятные и практичные программы для людей и организаций Казахстана." },
+      "work": { "h2": "Продуманные системы, близкие к делу.", "intro": "Мы делаем технологии, которые учитывают местные реалии и превращают сложные процессы в спокойную и надёжную работу." },
+      "values": [
+        { "title": "Польза прежде всего", "text": "Начинаем с реальных рабочих процессов и убираем лишнее, пока главный путь не станет очевидным." },
+        { "title": "Местный контекст важен", "text": "Язык, инфраструктура, организации и ритм дня определяют, какими получаются наши продукты." },
+        { "title": "Доверие входит в продукт", "text": "Ясное общение и бережная работа с данными заложены в каждый продукт с самого начала." }
+      ],
+      "band": { "h2": "Для моментов, на которых держится рабочий день.", "text": "QRda помогает организациям учитывать и проверять посещения столовой с помощью простого мобильного приложения и панели управления.", "cta": "Подробнее о QRda", "label": "QR-код, который открывает страницу QRda" }
+    },
+    "apps": {
+      "title": "Продукты | Dala Loom", "h1": "Приложения, от которых есть польза.",
+      "intro": "Мы создаём программы, которые упрощают повседневную работу организаций Казахстана.",
+      "qrda": "Рабочий инструмент на основе QR-кодов для учёта и проверки посещений столовой.",
+      "loom": { "h2": "На станке", "text": "Dala Loom разрабатывает и другие системы для практических задач организаций Казахстана.", "tag": "Продолжение следует" }
+    },
+    "qrda": {
+      "title": "QRda | Dala Loom", "description": "QRda: инструмент на основе QR-кодов для работы столовых на предприятиях.",
+      "h1": "Чтобы рабочий день шёл своим ходом.",
+      "intro": "QRda объединяет мобильное приложение и веб-портал для учёта и проверки посещений столовой на предприятии.",
+      "facts": [["Для кого", "Организации и их команды"], ["Основное действие", "Безопасное сканирование QR-кода"], ["Создано для", "Предприятий Казахстана"]],
+      "routine": { "h2": "Небольшой инструмент для важного ежедневного дела.", "text": "QRda берёт на себя то, на чём держится работа столовой: вход по учётным данным, сканирование QR-кода, проверку и понятный результат для сотрудника." },
+      "steps": [["Сканирование", "Камера устройства быстро и точно считывает QR-код."], ["Проверка", "Отправляются только те данные, которые нужны для безопасного подтверждения."], ["Запись", "Организация получает надёжную запись о событии."]],
+      "label": "Иллюстрация: QR-код сканируется, проверяется и записывается",
+      "privacy": { "text": "Конфиденциальность заложена в QRda изначально. В политике описано, какие данные использует приложение, зачем они нужны и как задать вопрос или запросить удаление.", "cta": "Политика конфиденциальности QRda" }
+    },
+    "lost": "Такой страницы нет."
+  },
+  "kk": {
+    "name": "Қазақша", "short": "Қаз",
+    "nav": { "home": "Басты бет", "apps": "Өнімдер", "contact": "Байланыс", "main": "Негізгі мәзір", "footer": "Төменгі мәзір", "skip": "Мазмұнға өту", "language": "Тіл" },
+    "motion": { "pause": "Анимацияны тоқтату", "play": "Анимацияны қосу" },
+    "footer": { "line": "Қазақстан үшін пайдалы бағдарламалар жасаймыз.", "policy": "QRda құпиялылық саясаты" },
+    "home": {
+      "title": "Dala Loom | Қазақстанға арналған бағдарламалар",
+      "description": "Dala Loom Қазақстан үшін пайдалы әрі сенімді бағдарламалық жүйелер жасайды.",
+      "h1": "Осы жерде тоқылған\u00a0софт.",
+      "cta": "Өнімдерімізді көру",
+      "why": { "lead": "Неге Dala Loom?", "text": "Дала бәрімізге таныс, ал loom ағылшын тілінде «тоқыма станогы» дегенді білдіреді. Біз жұмыс күнінің бөлек жіптерінен Қазақстандағы адамдар мен ұйымдарға арналған түсінікті әрі ыңғайлы бағдарламалар тоқимыз." },
+      "work": { "h2": "Ойластырылған, өмірге жақын жүйелер.", "intro": "Біз жергілікті жағдайды ескеретін, күрделі үдерістерді тыныш әрі сенімді жұмысқа айналдыратын технологиялар жасаймыз." },
+      "values": [
+        { "title": "Ең алдымен пайда", "text": "Нақты жұмыс үдерістерінен бастаймыз да, негізгі жол айқын болғанша артығын алып тастаймыз." },
+        { "title": "Жергілікті жағдай маңызды", "text": "Өнімдеріміздің қандай болатынын тіл, инфрақұрылым, ұйымдар және күнделікті тіршілік ырғағы айқындайды." },
+        { "title": "Сенім өнімнің бір бөлігі", "text": "Ашық қарым-қатынас пен деректерге ұқыпты қарау әр өнімге басынан бастап енгізіледі." }
+      ],
+      "band": { "h2": "Жұмысты алға жылжытатын сәттер үшін.", "text": "QRda ұйымдарға асханаға келуді қарапайым мобильді қолданба мен басқару панелі арқылы тіркеуге және тексеруге көмектеседі.", "cta": "QRda туралы", "label": "QRda бетін ашатын QR-код" }
+    },
+    "apps": {
+      "title": "Өнімдер | Dala Loom", "h1": "Пайдасы бар қолданбалар.",
+      "intro": "Біз Қазақстандағы ұйымдардың күнделікті жұмысын жеңілдететін бағдарламалар жасаймыз.",
+      "qrda": "Асханаға келуді QR-код арқылы тіркеуге және тексеруге арналған жұмыс құралы.",
+      "loom": { "h2": "Тоқылып жатыр", "text": "Dala Loom Қазақстан ұйымдарының нақты қажеттіліктеріне арналған басқа да жүйелер әзірлеп жатыр.", "tag": "Жалғасы бар" }
+    },
+    "qrda": {
+      "title": "QRda | Dala Loom", "description": "QRda: жұмыс орнындағы асханаларға арналған, QR-кодқа негізделген құрал.",
+      "h1": "Күнделікті жұмыс тоқтамасын.",
+      "intro": "QRda жұмыс орнындағы асханаға келуді тіркеуге және тексеруге арналған мобильді қолданба мен веб-порталды біріктіреді.",
+      "facts": [["Кімге арналған", "Ұйымдар мен олардың ұжымдарына"], ["Негізгі әрекет", "QR-кодты қауіпсіз сканерлеу"], ["Қай жерге арналған", "Қазақстандағы жұмыс орындарына"]],
+      "routine": { "h2": "Маңызды күнделікті іске арналған шағын құрал.", "text": "QRda асхана жұмысының негізгі сәттерін қамтиды: тіркелгі арқылы кіру, QR-кодты сканерлеу, тексеру және қызметкерге түсінікті нәтиже." },
+      "steps": [["Сканерлеу", "Құрылғы камерасы QR-кодты жылдам әрі дәл оқиды."], ["Тексеру", "Қауіпсіз растау үшін қажетті деректер ғана жіберіледі."], ["Тіркеу", "Ұйым оқиға туралы сенімді жазба алады."]],
+      "label": "Иллюстрация: QR-код сканерленіп, тексеріліп, тіркеледі",
+      "privacy": { "text": "Құпиялылық QRda жүйесіне басынан бастап енгізілген. Саясатта қолданба қандай деректерді не үшін пайдаланатыны, қалай сұрақ қоюға немесе деректерді жоюды сұрауға болатыны түсіндірілген.", "cta": "QRda құпиялылық саясаты (орыс тілінде)" }
+    },
+    "lost": "Мұндай бет жоқ."
+  }
+}

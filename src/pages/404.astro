@@ -1,0 +1,50 @@
+---
+import { dictionary, localePath, locales } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+// English first, to match the header around it.
+const languages = [...locales].reverse();
+---
+
+<Base page={{ kind: 'lost' }} title="404 | Dala Loom" description={dictionary.en.lost}>
+  <div class="wrap lost">
+    <h1>404</h1>
+    {
+      languages.map((locale) => (
+        <div class="grid row" lang={locale}>
+          <p class="lede">{dictionary[locale].lost}</p>
+          <a class="button" href={localePath(locale, '/')}>
+            {dictionary[locale].nav.home} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .lost {
+    padding-block: clamp(32px, 5vw, 80px) var(--section);
+  }
+  .row {
+    align-items: center;
+    row-gap: 12px;
+    padding-block: 24px;
+    border-top: 1px solid var(--line);
+  }
+  p {
+    grid-column: 1 / span 8;
+    margin: 0;
+  }
+  .button {
+    grid-column: 10 / -1;
+    justify-self: end;
+  }
+  @media (max-width: 699px) {
+    p,
+    .button {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+</style>
