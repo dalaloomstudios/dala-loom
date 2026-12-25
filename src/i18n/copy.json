@@ -1,112 +1,286 @@
 {
   "en": {
     "name": "English", "short": "Eng",
-    "nav": { "home": "Home", "apps": "Apps", "contact": "Contact", "main": "Main", "footer": "Footer", "skip": "Skip to content", "language": "Language" },
+    "nav": { "home": "Home", "apps": "Apps", "contact": "Contact", "main": "Main", "skip": "Skip to content", "language": "Language" },
     "motion": { "pause": "Pause motion", "play": "Play motion" },
-    "footer": { "line": "Building useful software for Kazakhstan.", "policy": "QRda privacy policy" },
+    "footer": { "line": "Building useful software for Kazakhstan.", "text": "We make technology that respects local realities and turns complex operations into calm, reliable experiences." },
     "home": {
       "title": "Dala Loom | Software for Kazakhstan",
       "description": "Dala Loom builds useful, dependable software systems for Kazakhstan.",
       "h1": "Software with a\u00a0sense of place.",
       "cta": "Explore our apps",
       "why": { "lead": "Why Dala Loom?", "text": "Dala is Kazakh for steppe, and a loom is the frame that cloth is woven on. We weave the separate threads of a working day into clear, practical software for people and organizations in Kazakhstan." },
-      "work": { "h2": "Thoughtful systems, close to the ground.", "intro": "We make technology that respects local realities and turns complex operations into calm, reliable experiences." },
       "values": [
         { "title": "Useful by default", "text": "We start with real workflows, then remove friction until the essential path feels obvious." },
         { "title": "Local context matters", "text": "Language, infrastructure, organizations, and daily rhythms inform how our products are made." },
         { "title": "Trust is a feature", "text": "Clear communication and considered data practices are part of every product, not an afterthought." }
       ],
-      "band": { "h2": "Made for the moments that keep work moving.", "text": "QRda helps organizations record and verify cafeteria activity with a focused mobile app and operational dashboard.", "cta": "See QRda", "label": "QR code that opens the QRda page" }
+      "band": { "h2": "Made for the moments that keep work moving.", "text": "QRda records any activity by QR code, from site entry to training and meals, and prepares the reports.", "cta": "See QRda", "label": "QR code that opens the QRda page" }
     },
     "apps": {
       "title": "Apps | Dala Loom", "h1": "Apps made to be useful.",
       "intro": "We build focused software that makes day-to-day work simpler for organizations in Kazakhstan.",
-      "qrda": "A QR-based workplace tool for recording and verifying cafeteria activity.",
+      "qrda": "Records any activity by QR code, from site entry to training and meals, and prepares the reports.",
       "loom": { "h2": "In the loom", "text": "Dala Loom is developing more systems for the practical needs of Kazakhstan’s organizations.", "tag": "More to come" }
     },
     "qrda": {
-      "title": "QRda | Dala Loom", "description": "QRda is a QR-based tool for workplace cafeteria operations.",
-      "h1": "Keep the daily flow moving.",
-      "intro": "QRda is a focused mobile and web system for recording and verifying cafeteria activity in the workplace.",
-      "facts": [["Designed for", "Organizations and their teams"], ["Core interaction", "Secure QR-code scanning"], ["Built for", "Workplaces in Kazakhstan"]],
-      "routine": { "h2": "A small tool for an important routine.", "text": "QRda supports the moments behind a working cafeteria: authenticated access, QR scanning, verification, and a clear outcome for the employee." },
-      "steps": [["Scan", "Use the device camera to read a QR code quickly and accurately."], ["Verify", "Send only the information needed to confirm the activity securely."], ["Record", "Give organizations a dependable operational record of the event."]],
-      "label": "Illustration of a QR code being scanned, verified and recorded",
-      "privacy": { "text": "Privacy is part of how QRda is designed. The policy explains what information the app uses, why it is used, and how to ask questions or request deletion.", "cta": "QRda privacy policy (in Russian)" }
+      "title": "QRda: activity and attendance records by QR code | Dala Loom",
+      "description": "QRda records who was where and when by QR code: site entry, training, meals, transport or any other activity. It checks your rules at every scan and prepares the reports.",
+      "h1": "Who, where and when, recorded by QR code.",
+      "intro": "Site entry, training, meals, transport: set up any activity, and people check in with their phone. QRda checks your rules, records the visit and counts the totals.",
+      "demo": "Request a demo",
+      "subject": "QRda demo",
+      "tour": "See how it works",
+      "note": "Example: a company cafeteria. Demo data.",
+      "shots": {
+        "month": "QRda dashboard: scans per day in December, employees and contractors",
+        "rules": "List of rules with hours and a limit for each meal and shift",
+        "qr": "Finished QR code with a download button",
+        "contractors": "Contractor list with company, dates and status",
+        "login": "Sign-in screen of the QRda app",
+        "success": "Confirmation in the QRda app: dinner recorded",
+        "day": "QRda dashboard: scans per hour for one day and totals by meal",
+        "journey": "Visits of one employee by day: entry, meals and exit"
+      },
+      "before": {
+        "h2": "What QRda replaces",
+        "columns": ["Without QRda", "With QRda"],
+        "rows": [
+          ["Paper sign-in sheets and coupons", "A scan in the app, tied to a specific person"],
+          ["Counting by hand at the end of the month", "Totals by hour, day and activity, exported to Excel"],
+          ["Arguments about who has already been", "Limits per time slot, day or week, checked at every scan"],
+          ["A separate list for each contractor", "Contractors and employees in one report"],
+          ["No one knows how many people are on site", "A list by name of who has scanned in on site, at a briefing or in the cafeteria, in real time"],
+          ["Tracking one employee’s activity by hand", "An employee’s full history with dates and visits in real time: direct insight into your operations"]
+        ]
+      },
+      "flow": {
+        "h2": "From setup to report",
+        "text": "The example here is a company cafeteria. Any other activity works the same way.",
+        "steps": [
+          ["Set your rules", "Add your locations and activities. For each one, choose the hours and how many times a person can use it. QRda creates the QR code: download it, print it and put it up."],
+          ["Add your people", "Employees get a number and sign in to the app with it. Contractors do not need the app: enter the company, the number of people and the dates, and QRda counts them by schedule every day."],
+          ["Employees scan", "An employee signs in with a PIN, Face ID or fingerprint and points the camera at the code. The app shows at once whether the visit is recorded. A scan outside the set hours or over the limit is not counted."],
+          ["See the totals", "The dashboard shows how many people came, the busiest hour, and the split between employees and contractors, for one day or a period of up to 31 days. Export the totals to Excel."],
+          ["Check any employee", "Open an employee to see all their visits by day: where they were, at what time and for which activity."]
+        ]
+      },
+      "uses": {
+        "h2": "One system for any activity",
+        "text": "Each activity has a name, hours and a visit limit. You decide what to record.",
+        "items": [
+          ["Entry and exit", "Codes at the entrance and exit record when a person came, when they left and how long they were on site in total."],
+          ["Training and briefings", "Record attendance at mandatory briefings and training without a paper log."],
+          ["Meals", "Breakfast, lunch, dinner and the night shift, each with its own hours and visit limit."],
+          ["Transport", "How many people take each route, by day and hour."],
+          ["Workwear and equipment", "Who came to collect it, and when."],
+          ["Events and services", "A gym, a meeting, a company event: set the name, hours and visit limit."]
+        ]
+      },
+      "control": {
+        "h2": "Control stays with you",
+        "items": [
+          ["Access", "Only administrators change the settings. Five wrong PINs lock an employee’s sign-in for 15 minutes."],
+          ["Corrections", "A mistaken scan can be deleted within 10 minutes. The deletion is logged."],
+          ["Personal data", "Employees give consent in the app. When you deactivate an employee, their name, contacts and PIN are deleted."],
+          ["Languages", "The iPhone and Android app and the dashboard work in Kazakh, Russian and English."]
+        ],
+        "policy": "QRda privacy policy (in Russian)"
+      },
+      "close": {
+        "h2": "See QRda with your own rules",
+        "text": "Tell us what you need to record. We will show you how it works in QRda."
+      }
     },
     "lost": "This page does not exist."
   },
   "ru": {
     "name": "Русский", "short": "Рус",
-    "nav": { "home": "Главная", "apps": "Продукты", "contact": "Контакты", "main": "Основное меню", "footer": "Меню внизу страницы", "skip": "Перейти к содержанию", "language": "Язык", "locked": "Политика доступна только на русском языке" },
+    "nav": { "home": "Главная", "apps": "Продукты", "contact": "Контакты", "main": "Основное меню", "skip": "Перейти к содержанию", "language": "Язык", "locked": "Политика доступна только на русском языке" },
     "motion": { "pause": "Остановить анимацию", "play": "Включить анимацию" },
-    "footer": { "line": "Делаем полезные программы для Казахстана.", "policy": "Политика конфиденциальности QRda" },
+    "footer": { "line": "Делаем полезные программы для Казахстана.", "text": "Мы делаем технологии, которые учитывают местные реалии и превращают сложные процессы в спокойную и надёжную работу." },
     "home": {
       "title": "Dala Loom | Программы для Казахстана",
       "description": "Dala Loom создаёт полезные и надёжные программные системы для Казахстана.",
       "h1": "Софт, который соткан\u00a0здесь.",
       "cta": "Наши продукты",
       "why": { "lead": "Почему Dala Loom?", "text": "«Дала» по-казахски означает «степь», а loom по-английски означает «ткацкий станок». Из отдельных нитей рабочего дня мы ткём понятные и практичные программы для людей и организаций Казахстана." },
-      "work": { "h2": "Продуманные системы, близкие к делу.", "intro": "Мы делаем технологии, которые учитывают местные реалии и превращают сложные процессы в спокойную и надёжную работу." },
       "values": [
         { "title": "Польза прежде всего", "text": "Начинаем с реальных рабочих процессов и убираем лишнее, пока главный путь не станет очевидным." },
         { "title": "Местный контекст важен", "text": "Язык, инфраструктура, организации и ритм дня определяют, какими получаются наши продукты." },
         { "title": "Доверие входит в продукт", "text": "Ясное общение и бережная работа с данными заложены в каждый продукт с самого начала." }
       ],
-      "band": { "h2": "Для моментов, на которых держится рабочий день.", "text": "QRda помогает организациям учитывать и проверять посещения столовой с помощью простого мобильного приложения и панели управления.", "cta": "Подробнее о QRda", "label": "QR-код, который открывает страницу QRda" }
+      "band": { "h2": "Для моментов, на которых держится рабочий день.", "text": "QRda ведёт учёт любых активностей по QR-коду, от входа на объект до обучения и питания, и готовит отчёты.", "cta": "Подробнее о QRda", "label": "QR-код, который открывает страницу QRda" }
     },
     "apps": {
       "title": "Продукты | Dala Loom", "h1": "Приложения, от которых есть польза.",
       "intro": "Мы создаём программы, которые упрощают повседневную работу организаций Казахстана.",
-      "qrda": "Рабочий инструмент на основе QR-кодов для учёта и проверки посещений столовой.",
+      "qrda": "Учёт любых активностей по QR-коду, от входа на объект до обучения и питания, с готовыми отчётами.",
       "loom": { "h2": "На станке", "text": "Dala Loom разрабатывает и другие системы для практических задач организаций Казахстана.", "tag": "Продолжение следует" }
     },
     "qrda": {
-      "title": "QRda | Dala Loom", "description": "QRda: инструмент на основе QR-кодов для работы столовых на предприятиях.",
-      "h1": "Чтобы рабочий день шёл своим ходом.",
-      "intro": "QRda объединяет мобильное приложение и веб-портал для учёта и проверки посещений столовой на предприятии.",
-      "facts": [["Для кого", "Организации и их команды"], ["Основное действие", "Безопасное сканирование QR-кода"], ["Создано для", "Предприятий Казахстана"]],
-      "routine": { "h2": "Небольшой инструмент для важного ежедневного дела.", "text": "QRda берёт на себя то, на чём держится работа столовой: вход по учётным данным, сканирование QR-кода, проверку и понятный результат для сотрудника." },
-      "steps": [["Сканирование", "Камера устройства быстро и точно считывает QR-код."], ["Проверка", "Отправляются только те данные, которые нужны для безопасного подтверждения."], ["Запись", "Организация получает надёжную запись о событии."]],
-      "label": "Иллюстрация: QR-код сканируется, проверяется и записывается",
-      "privacy": { "text": "Конфиденциальность заложена в QRda изначально. В политике описано, какие данные использует приложение, зачем они нужны и как задать вопрос или запросить удаление.", "cta": "Политика конфиденциальности QRda" }
+      "title": "QRda: учёт активностей и посещаемости по QR-коду | Dala Loom",
+      "description": "QRda фиксирует по QR-коду, кто, где и когда был: вход на объект, обучение, питание, транспорт или любая другая активность. Система проверяет ваши правила при каждом сканировании и готовит отчёты.",
+      "h1": "Кто, где и когда: учёт по QR-коду.",
+      "intro": "Вход на объект, обучение, питание, транспорт: настройте любую активность, и люди будут отмечаться с телефона. QRda проверяет ваши правила, записывает посещение и сама считает итоги.",
+      "demo": "Запросить демо",
+      "subject": "Демо QRda",
+      "tour": "Посмотреть, как это работает",
+      "note": "Пример: корпоративная столовая. Данные демонстрационные.",
+      "shots": {
+        "month": "Панель QRda: сканирования по дням за декабрь, сотрудники и подрядчики",
+        "rules": "Список правил: часы и лимит для каждого приёма пищи и смены",
+        "qr": "Готовый QR-код с кнопкой скачивания",
+        "contractors": "Список подрядчиков: компания, даты и статус",
+        "login": "Экран входа в приложение QRda",
+        "success": "Подтверждение в приложении QRda: ужин отмечен",
+        "day": "Панель QRda: сканирования по часам за день и итоги по приёмам пищи",
+        "journey": "Посещения одного сотрудника по дням: вход, питание и выход"
+      },
+      "before": {
+        "h2": "Что заменяет QRda",
+        "columns": ["Без QRda", "С QRda"],
+        "rows": [
+          ["Бумажные журналы и талоны", "Сканирование в приложении с привязкой к конкретному человеку"],
+          ["Подсчёт вручную в конце месяца", "Итоги по часам, дням и активностям с выгрузкой в Excel"],
+          ["Споры о том, кто уже приходил", "Лимиты на интервал времени, день или неделю с проверкой при каждом сканировании"],
+          ["Отдельный список для каждого подрядчика", "Подрядчики и сотрудники в одном отчёте"],
+          ["Общее количество людей на объекте неизвестно", "Поимённый список отметившихся на объекте, на инструктаже или в столовой, в режиме реального времени"],
+          ["Ручной учёт жизнедеятельности определённого работника", "Полный жизненный цикл работника с датами и посещениями в режиме реального времени: прямые инсайты с вашего производства"]
+        ]
+      },
+      "flow": {
+        "h2": "От настройки до отчёта",
+        "text": "Здесь для примера показана корпоративная столовая. Любая другая активность работает так же.",
+        "steps": [
+          ["Настройте правила", "Добавьте локации и активности. Для каждой укажите часы и сколько раз человек может ею воспользоваться. QRda создаст QR-код: скачайте его, распечатайте и разместите на месте."],
+          ["Добавьте людей", "Сотрудники получают номер и входят по нему в приложение. Подрядчикам приложение не нужно: укажите компанию, количество людей и даты, и QRda будет каждый день учитывать их по графику."],
+          ["Сотрудники сканируют", "Сотрудник входит по PIN-коду, Face ID или отпечатку пальца и наводит камеру на код. Приложение сразу показывает, записано ли посещение. Сканирование вне заданных часов или сверх лимита не засчитывается."],
+          ["Смотрите итоги", "На панели видно, сколько людей пришло, какой час самый загруженный и сколько было сотрудников и подрядчиков: за день или за период до 31 дня. Итоги выгружаются в Excel."],
+          ["Проверьте любого сотрудника", "Откройте карточку сотрудника, чтобы увидеть все его посещения по дням: где он был, во сколько и по какой активности."]
+        ]
+      },
+      "uses": {
+        "h2": "Одна система для любой активности",
+        "text": "У каждой активности есть название, часы и лимит посещения. Что\u00a0учитывать, решаете вы.",
+        "items": [
+          ["Вход и выход", "Коды на входе и выходе будут фиксировать, когда человек пришёл, вышел и сколько суммарно пробыл на объекте."],
+          ["Обучение и инструктажи", "Фиксируйте посещение обязательных инструктажей и обучений без бумажного журнала."],
+          ["Питание", "Завтрак, обед, ужин и ночная смена: у каждого свои часы и лимит посещения."],
+          ["Транспорт", "Сколько людей пользуется каждым маршрутом, по дням и часам."],
+          ["Спецодежда и инвентарь", "Кто и когда приходил на выдачу."],
+          ["Мероприятия и сервисы", "Спортзал, собрание, корпоратив: задайте название, часы и лимит посещения."]
+        ]
+      },
+      "control": {
+        "h2": "Контроль остаётся за вами",
+        "items": [
+          ["Доступ", "Настройки меняют только администраторы. После пяти неверных PIN-кодов вход сотрудника блокируется на 15 минут."],
+          ["Исправления", "Ошибочное сканирование можно удалить в течение 10 минут. Удаление фиксируется в журнале."],
+          ["Персональные данные", "Сотрудник даёт согласие в приложении. При деактивации сотрудника его имя, контакты и PIN-код удаляются."],
+          ["Языки", "Приложение для iPhone и Android и панель управления работают на казахском, русском и английском языках."]
+        ],
+        "policy": "Политика конфиденциальности QRda"
+      },
+      "close": {
+        "h2": "Посмотрите QRda со своими правилами",
+        "text": "Расскажите, что вам нужно учитывать. Мы покажем, как это работает в QRda."
+      }
     },
     "lost": "Такой страницы нет."
   },
   "kk": {
     "name": "Қазақша", "short": "Қаз",
-    "nav": { "home": "Басты бет", "apps": "Өнімдер", "contact": "Байланыс", "main": "Негізгі мәзір", "footer": "Төменгі мәзір", "skip": "Мазмұнға өту", "language": "Тіл" },
+    "nav": { "home": "Басты бет", "apps": "Өнімдер", "contact": "Байланыс", "main": "Негізгі мәзір", "skip": "Мазмұнға өту", "language": "Тіл" },
     "motion": { "pause": "Анимацияны тоқтату", "play": "Анимацияны қосу" },
-    "footer": { "line": "Қазақстан үшін пайдалы бағдарламалар жасаймыз.", "policy": "QRda құпиялылық саясаты" },
+    "footer": { "line": "Қазақстан үшін пайдалы бағдарламалар жасаймыз.", "text": "Біз жергілікті жағдайды ескеретін, күрделі үдерістерді тыныш әрі сенімді жұмысқа айналдыратын технологиялар жасаймыз." },
     "home": {
       "title": "Dala Loom | Қазақстанға арналған бағдарламалар",
       "description": "Dala Loom Қазақстан үшін пайдалы әрі сенімді бағдарламалық жүйелер жасайды.",
       "h1": "Осы жерде тоқылған\u00a0софт.",
       "cta": "Өнімдерімізді көру",
       "why": { "lead": "Неге Dala Loom?", "text": "Дала бәрімізге таныс, ал loom ағылшын тілінде «тоқыма станогы» дегенді білдіреді. Біз жұмыс күнінің бөлек жіптерінен Қазақстандағы адамдар мен ұйымдарға арналған түсінікті әрі ыңғайлы бағдарламалар тоқимыз." },
-      "work": { "h2": "Ойластырылған, өмірге жақын жүйелер.", "intro": "Біз жергілікті жағдайды ескеретін, күрделі үдерістерді тыныш әрі сенімді жұмысқа айналдыратын технологиялар жасаймыз." },
       "values": [
         { "title": "Ең алдымен пайда", "text": "Нақты жұмыс үдерістерінен бастаймыз да, негізгі жол айқын болғанша артығын алып тастаймыз." },
         { "title": "Жергілікті жағдай маңызды", "text": "Өнімдеріміздің қандай болатынын тіл, инфрақұрылым, ұйымдар және күнделікті тіршілік ырғағы айқындайды." },
         { "title": "Сенім өнімнің бір бөлігі", "text": "Ашық қарым-қатынас пен деректерге ұқыпты қарау әр өнімге басынан бастап енгізіледі." }
       ],
-      "band": { "h2": "Жұмысты алға жылжытатын сәттер үшін.", "text": "QRda ұйымдарға асханаға келуді қарапайым мобильді қолданба мен басқару панелі арқылы тіркеуге және тексеруге көмектеседі.", "cta": "QRda туралы", "label": "QRda бетін ашатын QR-код" }
+      "band": { "h2": "Жұмысты алға жылжытатын сәттер үшін.", "text": "QRda нысанға кіруден бастап оқыту мен тамақтануға дейінгі кез келген белсенділікті QR-код арқылы тіркеп, есептерді дайындайды.", "cta": "QRda туралы", "label": "QRda бетін ашатын QR-код" }
     },
     "apps": {
       "title": "Өнімдер | Dala Loom", "h1": "Пайдасы бар қолданбалар.",
       "intro": "Біз Қазақстандағы ұйымдардың күнделікті жұмысын жеңілдететін бағдарламалар жасаймыз.",
-      "qrda": "Асханаға келуді QR-код арқылы тіркеуге және тексеруге арналған жұмыс құралы.",
+      "qrda": "Нысанға кіруден бастап оқыту мен тамақтануға дейінгі кез келген белсенділікті QR-код арқылы тіркеп, есептерді дайындайды.",
       "loom": { "h2": "Тоқылып жатыр", "text": "Dala Loom Қазақстан ұйымдарының нақты қажеттіліктеріне арналған басқа да жүйелер әзірлеп жатыр.", "tag": "Жалғасы бар" }
     },
     "qrda": {
-      "title": "QRda | Dala Loom", "description": "QRda: жұмыс орнындағы асханаларға арналған, QR-кодқа негізделген құрал.",
-      "h1": "Күнделікті жұмыс тоқтамасын.",
-      "intro": "QRda жұмыс орнындағы асханаға келуді тіркеуге және тексеруге арналған мобильді қолданба мен веб-порталды біріктіреді.",
-      "facts": [["Кімге арналған", "Ұйымдар мен олардың ұжымдарына"], ["Негізгі әрекет", "QR-кодты қауіпсіз сканерлеу"], ["Қай жерге арналған", "Қазақстандағы жұмыс орындарына"]],
-      "routine": { "h2": "Маңызды күнделікті іске арналған шағын құрал.", "text": "QRda асхана жұмысының негізгі сәттерін қамтиды: тіркелгі арқылы кіру, QR-кодты сканерлеу, тексеру және қызметкерге түсінікті нәтиже." },
-      "steps": [["Сканерлеу", "Құрылғы камерасы QR-кодты жылдам әрі дәл оқиды."], ["Тексеру", "Қауіпсіз растау үшін қажетті деректер ғана жіберіледі."], ["Тіркеу", "Ұйым оқиға туралы сенімді жазба алады."]],
-      "label": "Иллюстрация: QR-код сканерленіп, тексеріліп, тіркеледі",
-      "privacy": { "text": "Құпиялылық QRda жүйесіне басынан бастап енгізілген. Саясатта қолданба қандай деректерді не үшін пайдаланатыны, қалай сұрақ қоюға немесе деректерді жоюды сұрауға болатыны түсіндірілген.", "cta": "QRda құпиялылық саясаты (орыс тілінде)" }
+      "title": "QRda: қатысу мен белсенділіктерді QR-код арқылы тіркеу | Dala Loom",
+      "description": "QRda кімнің қайда және қашан болғанын QR-код арқылы тіркейді: нысанға кіру, оқыту, тамақтану, көлік немесе кез келген басқа белсенділік. Әр сканерлеу кезінде ережелеріңізді тексеріп, есептерді дайындайды.",
+      "h1": "Кім, қайда, қашан: QR-кодпен тіркеледі.",
+      "intro": "Нысанға кіру, оқыту, тамақтану, көлік: кез келген белсенділікті баптаңыз, ал адамдар телефон арқылы белгіленеді. QRda ережелеріңізді тексеріп, келуді тіркейді және қорытындыны өзі есептейді.",
+      "demo": "Демо сұрау",
+      "subject": "QRda демосы",
+      "tour": "Қалай жұмыс істейтінін көру",
+      "note": "Мысал: компания асханасы. Демо деректер.",
+      "shots": {
+        "month": "QRda басқару панелі: желтоқсандағы күн сайынғы сканерлеулер, қызметкерлер мен мердігерлер",
+        "rules": "Ережелер тізімі: әр ас пен ауысымның уақыты және шектеуі",
+        "qr": "Жүктеп алу түймесі бар дайын QR-код",
+        "contractors": "Мердігерлер тізімі: компания, мерзім және күй",
+        "login": "QRda қолданбасына кіру экраны",
+        "success": "QRda қолданбасындағы растау: кешкі ас белгіленді",
+        "day": "QRda басқару панелі: бір күндегі сағат сайынғы сканерлеулер және тамақтану бойынша қорытынды",
+        "journey": "Бір қызметкердің күндер бойынша келуі: кіру, тамақтану және шығу"
+      },
+      "before": {
+        "h2": "QRda нені алмастырады",
+        "columns": ["QRda-сыз", "QRda арқылы"],
+        "rows": [
+          ["Қағаз журналдар мен талондар", "Қолданбада нақты адамға бекітілген сканерлеу"],
+          ["Ай соңында қолмен санау", "Сағат, күн және белсенділік бойынша қорытынды, Excel-ге экспорттау"],
+          ["Кімнің келіп кеткені туралы даулар", "Уақыт аралығына, күнге немесе аптаға қойылған, әр сканерлеу кезінде тексерілетін шектеулер"],
+          ["Әр мердігер үшін бөлек тізім", "Мердігерлер мен қызметкерлер бір есепте"],
+          ["Нысандағы адамдардың жалпы саны белгісіз", "Нысанда, нұсқамада немесе асханада белгіленгендердің нақты уақыттағы атаулы тізімі"],
+          ["Белгілі бір қызметкердің белсенділігін қолмен есепке алу", "Қызметкердің күндері мен келу деректері бар толық тарихы нақты уақыт режимінде: өндірісіңіз туралы тікелей деректер"]
+        ]
+      },
+      "flow": {
+        "h2": "Баптаудан есепке дейін",
+        "text": "Мысал ретінде компания асханасы алынған. Кез келген басқа белсенділік те дәл осылай жұмыс істейді.",
+        "steps": [
+          ["Ережелеріңізді баптаңыз", "Орындар мен белсенділіктерді қосыңыз. Әрқайсысының уақытын және бір адам оны неше рет пайдалана алатынын көрсетіңіз. QRda QR-код жасайды: оны жүктеп алыңыз, басып шығарыңыз және іліп қойыңыз."],
+          ["Адамдарды қосыңыз", "Қызметкер нөмір алып, сол нөмірмен қолданбаға кіреді. Мердігерлерге қолданба қажет емес: компанияны, адам санын және күндерді енгізіңіз, ал QRda оларды күн сайын кесте бойынша есептейді."],
+          ["Қызметкерлер сканерлейді", "Қызметкер PIN-код, Face ID немесе саусақ ізі арқылы кіріп, камераны кодқа бағыттайды. Қолданба келудің тіркелген-тіркелмегенін бірден көрсетеді. Белгіленген уақыттан тыс немесе шектеуден асқан сканерлеу есептелмейді."],
+          ["Қорытындыны көріңіз", "Басқару панелі бір күн немесе 31 күнге дейінгі кезең бойынша қанша адам келгенін, ең қарбалас сағатты және қызметкерлер мен мердігерлердің санын көрсетеді. Қорытындыны Excel-ге экспорттаңыз."],
+          ["Кез келген қызметкерді тексеріңіз", "Қызметкерді таңдап, оның барлық келуін күндер бойынша көріңіз: қайда, қай уақытта және қандай белсенділік бойынша болғанын."]
+        ]
+      },
+      "uses": {
+        "h2": "Кез келген белсенділікке арналған бір жүйе",
+        "text": "Әр белсенділіктің атауы, уақыты және бару шектеуі бар. Нені тіркеу керектігін өзіңіз шешесіз.",
+        "items": [
+          ["Кіру және шығу", "Кіреберіс пен шығаберістегі кодтар адамның қашан келгенін, қашан кеткенін және нысанда жалпы қанша уақыт болғанын тіркеп отырады."],
+          ["Оқыту және нұсқамалар", "Міндетті нұсқамалар мен оқытуларға қатысуды қағаз журналсыз тіркеңіз."],
+          ["Тамақтану", "Таңғы ас, түскі ас, кешкі ас және түнгі ауысым: әрқайсысының өз уақыты мен бару шектеуі бар."],
+          ["Көлік", "Әр бағытпен қанша адам жүретіні күндер мен сағаттар бойынша көрінеді."],
+          ["Арнайы киім және құрал-жабдық", "Оларды алуға кімнің қашан келгені көрінеді."],
+          ["Іс-шаралар мен қызметтер", "Спортзал, жиналыс, компания іс-шарасы: атауын, уақытын және бару шектеуін белгілеңіз."]
+        ]
+      },
+      "control": {
+        "h2": "Бақылау өз қолыңызда",
+        "items": [
+          ["Қолжетімділік", "Баптауларды тек әкімшілер өзгертеді. PIN-код бес рет қате енгізілсе, қызметкердің кіруі 15 минутқа бұғатталады."],
+          ["Түзетулер", "Қате сканерлеуді 10 минут ішінде жоюға болады. Жою әрекеті журналға тіркеледі."],
+          ["Дербес деректер", "Қызметкер қолданбада келісім береді. Қызметкер өшірілгенде оның аты-жөні, байланыс деректері және PIN-коды жойылады."],
+          ["Тілдер", "iPhone және Android қолданбасы мен басқару панелі қазақ, орыс және ағылшын тілдерінде жұмыс істейді."]
+        ],
+        "policy": "QRda құпиялылық саясаты (орыс тілінде)"
+      },
+      "close": {
+        "h2": "QRda жүйесін өз ережелеріңізбен көріңіз",
+        "text": "Нені тіркеу керектігін айтыңыз. Біз оның QRda жүйесінде қалай жұмыс істейтінін көрсетеміз."
+      }
     },
     "lost": "Мұндай бет жоқ."
   }

@@ -74,7 +74,7 @@ uniform float uThreads;
 uniform float uTime;
 uniform float uFell;
 uniform float uTaken;
-uniform vec2 uIntro;
+uniform float uRest;
 uniform float uCount;
 uniform vec4 uPick;
 uniform vec3 uWefts[WEFTS];
@@ -134,16 +134,10 @@ float take() {
   return mod(uTaken, 64.0) * WEFT;
 }
 
-// Which pick lies in a row of the cloth. The opening beats lay wide bands while the fell
-// advances; after them each beat takes up one row.
+// Which pick lies in a row of the cloth: each beat takes up one row from the fell's rest.
 float rowPick(float row) {
   float c = (row + 0.5 - 64.0 * floor(uTaken / 64.0)) * WEFT;
-  if (c >= uIntro.x) return floor((uIntro.x - c) / WEFT);
-  if (c >= uIntro.y) {
-    float left = max(1.0 - (uIntro.x - c) / (uIntro.x - uIntro.y), 0.0);
-    return floor(INTRO_BEATS * (1.0 - pow(left, 1.0 / INTRO_CURVE)));
-  }
-  return floor(INTRO_BEATS + (uIntro.y - c) / WEFT);
+  return floor((uRest - c) / WEFT);
 }
 
 vec3 weftDye(float pick) {

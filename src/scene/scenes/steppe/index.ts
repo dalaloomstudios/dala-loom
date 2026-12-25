@@ -1,4 +1,4 @@
-import { Mesh, NoBlending, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, Vector2, Vector3, Vector4 } from 'three';
+import { Mesh, NoBlending, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, Vector3, Vector4 } from 'three';
 import type { SceneFactory, SceneFrame } from '../../types';
 import { fragmentShader, vertexShader } from './shaders';
 import { createStripes, createWefts, SETT_THREADS } from './stripes';
@@ -8,15 +8,6 @@ const PICK_GAP = 1.9;
 /** Wind phase and place in the pick cycle of the first frame, which is the poster. */
 const START_TIME = 3.4;
 const START_PHASE = 0.393;
-/**
- * The opening burst: how long it lasts, the picks it adds to the steady pace, the beats that
- * move the fell and how far they take it, as a share of its starting distance.
- */
-const INTRO_S = 3.6;
-const INTRO_EXTRA = 3.5;
-const INTRO_BEATS = 5;
-const INTRO_REACH = 0.26;
-const INTRO_CURVE = 1.6;
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
@@ -44,8 +35,8 @@ const createSteppe: SceneFactory = ({ coarse }) => {
     uFell: { value: 0 },
     /** Picks the finished cloth has been taken up by. */
     uTaken: { value: 0 },
-    /** Where the fell started and where the opening burst leaves it. */
-    uIntro: { value: new Vector2() },
+    /** Where the fell lies before any scroll. */
+    uRest: { value: 0 },
     /** Index of the newest pick, which is what gives a thread its colour. */
     uCount: { value: 0 },
     /** Depth, sweep, direction and opacity of the newest pick. */
@@ -57,7 +48,7 @@ const createSteppe: SceneFactory = ({ coarse }) => {
     vertexShader,
     fragmentShader,
     blending: NoBlending,
-    defines: { WEFTS: wefts.length, INTRO_BEATS: INTRO_BEATS.toFixed(1), INTRO_CURVE: INTRO_CURVE.toFixed(1) },
+    defines: { WEFTS: wefts.length },
   });
   const land = new Mesh(geometry, material);
   land.frustumCulled = false;
@@ -67,20 +58,20 @@ const createSteppe: SceneFactory = ({ coarse }) => {
   // Composition, set by resize.
   let horizon = 0.545;
   let cameraHeight = 2.4;
-  let startFell = 17;
+  let restFell = 12.6;
 
   let age = 0;
   let progress = 0;
 
-  /** Places the camera for the current progress and returns where the fell is, given its rest. */
-  function frameCamera(pointerX: number, rest: number): number {
+  /** Places the camera for the current progress and returns where the fell is. */
+  function frameCamera(pointerX: number): number {
     const eased = smooth(0, 1, progress);
     const height = cameraHeight + 1.1 * eased;
     camera.position.set(pointerX * 0.22, height, 0);
     const tanHalf = Math.tan((camera.fov * Math.PI) / 360);
     const nearEdge = height / ((2 - 2 * horizon) * tanHalf);
     uniforms.uNear.value = nearEdge * 0.55;
-    return lerp(rest, nearEdge * 0.45, eased);
+    return lerp(restFell, nearEdge * 0.45, eased);
   }
 
   // Where the pointer's ray meets the ground, for the press under it.
@@ -97,22 +88,19 @@ const createSteppe: SceneFactory = ({ coarse }) => {
   }
 
   // The weave is a function of age alone, so a frozen age is a frozen frame. Each pick sweeps
-  // across and is beaten in. The first beats build cloth toward the viewer, later ones take it up.
+  // across and is beaten in, and each beat takes the cloth up one row.
   function poseLoom(pointerX: number): void {
-    const clock = START_PHASE + age / PICK_S + INTRO_EXTRA * smooth(0, INTRO_S, age);
+    const clock = START_PHASE + age / PICK_S;
     const count = Math.floor(clock);
     const phase = clock - count;
     const sweep = smooth(0.04, 0.62, phase);
     const beat = smooth(0.7, 0.96, phase);
-    const beaten = count + beat;
-    // Each beat carries the fell less far than the one before, so it comes to rest.
-    const reached = 1 - (1 - Math.min(beaten / INTRO_BEATS, 1)) ** INTRO_CURVE;
-    const fell = frameCamera(pointerX, startFell * (1 - INTRO_REACH * reached));
+    const fell = frameCamera(pointerX);
     const direction = count % 2 === 0 ? 1 : -1;
     const shown = progress < 0.85 ? 1 - smooth(0.8, 1, phase) : 0;
     uniforms.uFell.value = fell;
     uniforms.uPick.value.set(fell - PICK_GAP * (1 - beat), sweep, direction, shown);
-    uniforms.uTaken.value = Math.max(0, beaten - INTRO_BEATS);
+    uniforms.uTaken.value = count + beat;
     uniforms.uCount.value = count;
   }
 
@@ -132,8 +120,8 @@ const createSteppe: SceneFactory = ({ coarse }) => {
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       const tanHalf = Math.tan((camera.fov * Math.PI) / 360);
       uniforms.uSpread.value = tanHalf * aspect;
-      startFell = (cameraHeight / ((2 - 2 * horizon) * tanHalf)) * (aspect < 0.9 ? 2.3 : 2.4);
-      uniforms.uIntro.value.set(startFell, startFell * (1 - INTRO_REACH));
+      restFell = (cameraHeight / ((2 - 2 * horizon) * tanHalf)) * (aspect < 0.9 ? 1.702 : 1.776);
+      uniforms.uRest.value = restFell;
     },
     update(frame) {
       progress = clamp01(frame.progress);

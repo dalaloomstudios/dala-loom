@@ -6,10 +6,9 @@ import FlatQr from './FlatQr.astro';
 interface Props {
   locale: Locale;
   label: string;
-  story?: boolean;
 }
 
-const { locale, label, story = false } = Astro.props;
+const { locale, label } = Astro.props;
 ---
 
 <div
@@ -17,7 +16,6 @@ const { locale, label, story = false } = Astro.props;
   data-stage="idle"
   data-scene="placard"
   data-matrix={qrFor(locale).matrix}
-  data-story={story ? '' : undefined}
   role="img"
   aria-label={label}
 >

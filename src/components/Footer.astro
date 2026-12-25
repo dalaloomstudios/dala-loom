@@ -1,5 +1,5 @@
 ---
-import { dictionary, localePath, POLICY_PATH, type Locale } from '../i18n';
+import { dictionary, type Locale } from '../i18n';
 import BrandMark from './BrandMark.astro';
 
 interface Props {
@@ -13,14 +13,9 @@ const t = dictionary[locale];
 <footer id="contact" class="site-footer">
   <div class="selvedge" aria-hidden="true"></div>
   <div class="wrap grid">
-    <p class="line">{t.footer.line}</p>
+    <h2 class="line">{t.footer.line}</h2>
+    <p class="lede text">{t.footer.text}</p>
     <a class="mail" href="mailto:admin@dalaloom.com">admin@dalaloom.com</a>
-    <nav aria-label={t.nav.footer}>
-      <a href={localePath(locale, '/')} data-localised>{t.nav.home}</a>
-      <a href={localePath(locale, '/apps/')} data-localised>{t.nav.apps}</a>
-      <a href={localePath(locale, '/apps/qrda/')} data-localised>QRda</a>
-      <a href={POLICY_PATH}>{t.footer.policy}</a>
-    </nav>
     <div class="legal">
       <BrandMark size={28} />
       <span lang="ru">ТОО «Dala Loom», БИН 260840015544</span>
@@ -56,29 +51,32 @@ const t = dictionary[locale];
       );
   }
   .grid {
-    padding-block: clamp(48px, 5.5vw, 88px) 28px;
-    row-gap: 24px;
+    grid-template-rows: auto 1fr;
+    padding-block: clamp(40px, 4.5vw, 64px) 24px;
+    row-gap: 16px;
   }
   .line {
-    grid-column: 1 / span 9;
-    max-width: 14em;
-    margin: 0 0 clamp(0px, 1.5vw, 20px);
-    font-size: clamp(min(2.25rem, 12vw), 6vw, 5.25rem);
-    font-weight: 500;
-    font-variation-settings: 'SHRP' 100;
-    letter-spacing: -0.045em;
-    line-height: 1.02;
-    text-wrap: balance;
+    grid-column: 1 / span 7;
+    max-width: 16em;
+    margin: 0;
+    font-size: clamp(min(1.875rem, 10vw), 3.6vw, 3.25rem);
   }
-  a {
+  /* Beside the line and the mail address. */
+  .text {
+    grid-column: 8 / -1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    max-width: 28rem;
+    margin: 0;
+    color: #c3d3ca;
+  }
+  .mail {
+    grid-column: 1 / span 7;
+    align-self: start;
+    justify-self: start;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-  }
-  .mail {
-    grid-column: 1 / span 6;
-    align-self: start;
-    justify-self: start;
     color: var(--lime);
     font-size: clamp(1.375rem, 2.6vw, 2.25rem);
     font-weight: 400;
@@ -90,25 +88,7 @@ const t = dictionary[locale];
   .mail:hover {
     text-decoration-thickness: 3px;
   }
-  /* Beside the line and the mail address. */
-  nav {
-    grid-column: 10 / -1;
-    grid-row: 1 / span 2;
-    align-self: end;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  nav a {
-    min-width: 44px;
-    min-height: 40px;
-    text-decoration-color: transparent;
-    transition: text-decoration-color 0.2s;
-  }
-  nav a:hover {
-    text-decoration-color: var(--lime);
-  }
-  a:active {
+  .mail:active {
     opacity: 0.75;
   }
   .legal {
@@ -117,7 +97,7 @@ const t = dictionary[locale];
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 16px;
-    margin-top: clamp(8px, 2vw, 28px);
+    margin-top: clamp(16px, 2vw, 28px);
     padding-top: 20px;
     border-top: 1px solid rgb(241 243 238 / 0.18);
     color: #b4c4bc;
@@ -127,20 +107,16 @@ const t = dictionary[locale];
     margin-left: auto;
   }
   @media (max-width: 899px) {
+    .grid {
+      grid-template-rows: none;
+    }
     .line,
-    .mail,
-    nav {
+    .text,
+    .mail {
       grid-column: 1 / -1;
     }
-    nav {
+    .text {
       grid-row: auto;
-    }
-    nav a {
-      min-height: 44px;
-    }
-    /* Balancing strands "software" on its own line at phone widths. */
-    .line {
-      text-wrap: wrap;
     }
     .year {
       margin-left: 0;

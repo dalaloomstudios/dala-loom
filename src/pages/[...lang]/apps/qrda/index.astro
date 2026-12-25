@@ -1,5 +1,5 @@
 ---
-import Placard from '../../../../components/Placard.astro';
+import Shot from '../../../../components/Shot.astro';
 import { dictionary, localeStaticPaths, POLICY_PATH, type Locale } from '../../../../i18n';
 import Base from '../../../../layouts/Base.astro';
 
@@ -11,17 +11,123 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = dictionary[locale].qrda;
-// The step headings are sized so the longest one still fits its column.
-const longestStep = Math.max(...t.steps.map(([title]) => title.length));
+const demo = `mailto:admin@dalaloom.com?subject=${encodeURIComponent(t.subject)}`;
+const [today, withQrda] = t.before.columns;
+// Keeps a line from ending on the lone first word of the second sentence.
+const bindOpener = (text: string) => text.replace(/(\. \S+) /, '$1\u00a0');
+// The capture puts the QR compounds at odd indexes, so the heading never breaks at their hyphen.
+const headline = t.h1.split(/(QR-[^\s.]+)/);
+// One entry per step of the copy, in the same order.
+const media = [
+  {
+    layout: 'rules',
+    shots: [
+      { name: 'rules', alt: t.shots.rules },
+      { name: 'qr', alt: t.shots.qr },
+    ],
+  },
+  { layout: 'single', shots: [{ name: 'contractors', alt: t.shots.contractors }] },
+  {
+    layout: 'phones',
+    shots: [
+      { name: 'app-login', alt: t.shots.login },
+      { name: 'app-success', alt: t.shots.success },
+    ],
+  },
+  { layout: 'single', shots: [{ name: 'day', alt: t.shots.day }] },
+  { layout: 'single', shots: [{ name: 'journey', alt: t.shots.journey }] },
+] as const;
 ---
 
 <Base page={{ kind: 'translated', locale, route: '/apps/qrda/' }} title={t.title} description={t.description}>
   <div class="wrap grid hero">
-    <h1>{t.h1}</h1>
-    <p class="lede">{t.intro}</p>
-    <dl>
+    <div class="hero-copy">
+      <h1>{headline.map((part, index) => (index % 2 ? <span class="whole">{part}</span> : part))}</h1>
+      <p class="lede">{t.intro}</p>
+      <div class="actions">
+        <a class="button" href={demo}>{t.demo}</a>
+        <a class="tour" href="#flow">{t.tour}</a>
+      </div>
+    </div>
+    <div class="hero-shots">
+      <div class="stack">
+        <div class="frame"><Shot locale={locale} name="month" alt={t.shots.month} eager /></div>
+        <p class="note">{t.note}</p>
+        <div class="phone"><Shot locale={locale} name="app-success" alt={t.shots.success} /></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap uses">
+    <h2>{t.uses.h2}</h2>
+    <p class="lede section-lede">{bindOpener(t.uses.text)}</p>
+    <div class="grid">
       {
-        t.facts.map(([term, detail]) => (
+        t.uses.items.map(([title, text]) => (
+          <div class="use">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap before">
+    <h2>{t.before.h2}</h2>
+    {/* The roles keep the table readable to screen readers once phones restyle it as blocks. */}
+    <table role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">{today}</th>
+          <th scope="col" role="columnheader">{withQrda}</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {
+          t.before.rows.map(([old, now]) => (
+            <tr role="row">
+              <td role="cell">{old}</td>
+              <td role="cell">{now}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap flow" id="flow">
+    <h2>{t.flow.h2}</h2>
+    <p class="lede section-lede">{bindOpener(t.flow.text)}</p>
+    <ol role="list">
+      {
+        t.flow.steps.map(([title, text], index) => (
+          <li class="grid">
+            <div class="step-text">
+              <span class="number" aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+            <div class={`media media--${media[index]!.layout}`}>
+              {media[index]!.shots.map(({ name, alt }) => (
+                <div class={name.startsWith('app-') ? 'phone' : `frame frame--${name}`}>
+                  <Shot locale={locale} name={name} alt={alt} />
+                </div>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap control">
+    <h2>{t.control.h2}</h2>
+    <dl class="grid">
+      {
+        t.control.items.map(([term, detail]) => (
           <div>
             <dt>{term}</dt>
             <dd>{detail}</dd>
@@ -29,199 +135,308 @@ const longestStep = Math.max(...t.steps.map(([title]) => title.length));
         ))
       }
     </dl>
-  </div>
-
-  <div class="wrap grid routine">
-    <h2>{t.routine.h2}</h2>
-    <p class="lede">{t.routine.text}</p>
-  </div>
-
-  <section class="story" data-story-section>
-    <div class="wrap grid">
-      <div class="story-visual" data-story-visual>
-        <Placard locale={locale} story label={t.label} />
-      </div>
-      <div class="story-steps" style={`--longest:${longestStep}`}>
-        {
-          t.steps.map(([title, text]) => (
-            <div class="step" data-step>
-              <h3>{title}</h3>
-              <p class="lede">{text}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
+    <a class="button" href={POLICY_PATH}>{t.control.policy} <span aria-hidden="true">→</span></a>
   </section>
 
-  <div class="wrap grid privacy">
-    <p>{t.privacy.text}</p>
-    <a class="button" href={POLICY_PATH}>{t.privacy.cta} <span aria-hidden="true">→</span></a>
-  </div>
+  <section class="wrap grid close">
+    <h2>{t.close.h2}</h2>
+    <div>
+      <p>{t.close.text}</p>
+      <a class="button" href={demo}>{t.demo}</a>
+    </div>
+  </section>
 </Base>
 
 <style>
+  h2 {
+    margin-bottom: clamp(24px, 2.6vw, 36px);
+  }
+  .uses h2,
+  .flow h2 {
+    margin-bottom: 12px;
+  }
+  .section-lede {
+    max-width: 70rem;
+    margin-bottom: clamp(24px, 2.6vw, 36px);
+    text-wrap: balance;
+  }
+  h3 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.12;
+  }
+
+  .frame :global(img) {
+    border: 1px solid var(--line);
+  }
+  .phone {
+    padding: 5px;
+    border: 1px solid rgb(241 243 238 / 0.28);
+    border-radius: 15% / 7%;
+    background: #07100d;
+  }
+  .phone :global(img) {
+    border-radius: 12.5% / 5.8%;
+  }
+
   .hero {
-    padding-block: clamp(32px, 4.5vw, 72px) var(--section);
-    row-gap: 40px;
-  }
-  .hero h1 {
-    grid-column: 1 / span 10;
-    max-width: 8.6em;
-    margin: 0 0 clamp(0px, 1vw, 16px);
-  }
-  .hero > p {
-    grid-column: 1 / span 5;
-    margin: 0;
-  }
-  dl {
-    grid-column: 7 / -1;
-    margin: 0;
-  }
-  /* 2 to 3 columns, stacked only when enlarged text leaves a word no room. */
-  dl div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    align-items: baseline;
-    padding-block: 18px;
-    border-top: 1px solid var(--line);
-  }
-  dl div:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  dt {
-    flex: 2 1 0;
-    color: var(--muted);
-  }
-  dd {
-    flex: 3 1 0;
-    margin: 0;
-    font-size: clamp(1.0625rem, 0.9rem + 0.6vw, 1.375rem);
-    font-weight: 450;
-    letter-spacing: -0.02em;
-    line-height: 1.35;
-  }
-
-  .routine {
-    align-items: end;
-    row-gap: 24px;
-    padding-bottom: clamp(48px, 5.5vw, 88px);
-  }
-  .routine h2 {
-    grid-column: 1 / span 7;
-    margin: 0;
-  }
-  .routine p {
-    grid-column: 9 / -1;
-    margin: 0;
-    color: var(--muted);
-  }
-
-  .story {
-    --focus: var(--lime);
-    background: var(--pine);
-    color: var(--wool);
-  }
-  .story-visual {
-    grid-column: 6 / -1;
-    grid-row: 1;
-    align-self: start;
-    position: sticky;
-    top: 10svh;
-    height: 80svh;
-    padding-block: 24px;
-  }
-  .story-steps {
-    grid-column: 1 / span 4;
-    grid-row: 1;
-    container-type: inline-size;
-  }
-  .step {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 80svh;
-  }
-  .step h3 {
-    margin-bottom: 0.3em;
-    font-size: clamp(2.25rem, min(7vw, 165cqi / var(--longest)), 6.5rem);
-    transition: color 0.3s;
-  }
-  .step p {
-    max-width: 22rem;
-    margin: 0;
-    transition: color 0.3s;
-  }
-  .step h3::after {
-    content: '';
-    display: block;
-    width: 64px;
-    height: 6px;
-    margin-top: 0.22em;
-    background: var(--lime);
-    transition: opacity 0.3s;
-  }
-  .step:global([data-inactive]) {
-    color: #9db3a8;
-  }
-  .step:global([data-inactive]) h3::after {
-    opacity: 0;
-  }
-
-  .privacy {
     align-items: center;
     row-gap: 32px;
-    padding-block: var(--section);
+    padding-block: clamp(16px, 2.5vw, 40px) clamp(48px, 5vw, 72px);
   }
-  .privacy p {
-    grid-column: 1 / span 7;
-    margin: 0;
-    font-size: clamp(1.375rem, 2.4vw, 2.125rem);
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 1.35;
+  .hero-copy {
+    grid-column: 1 / span 5;
   }
-  .privacy .button {
-    grid-column: 9 / -1;
-    justify-self: end;
+  h1 {
+    margin-bottom: 0.4em;
+    font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+  }
+  .whole {
+    white-space: nowrap;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    margin-top: 28px;
+  }
+  .tour {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 450;
+  }
+  .tour:hover {
+    text-decoration-thickness: 2px;
+  }
+  .hero-shots {
+    grid-column: 6 / -1;
+  }
+  /* The room right of and under the dashboard keeps the phone to its lower corner. */
+  .stack {
+    position: relative;
+    padding-right: clamp(48px, 5.5vw, 80px);
+  }
+  .stack .phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: clamp(104px, 21%, 152px);
+    border-color: var(--line);
+  }
+  .note {
+    min-height: clamp(56px, 6.5vw, 96px);
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
 
-  /* The script's `stacked` query must match this breakpoint. */
+  .before,
+  .uses,
+  .control {
+    padding-block: clamp(40px, 4.5vw, 64px);
+    border-top: 1px solid var(--line);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  th,
+  td {
+    padding: 16px var(--column-gap) 16px 0;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    width: 41.667%;
+    padding-block: 0 12px;
+    font-weight: 500;
+  }
+  th:last-child {
+    width: auto;
+  }
+  td {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+  td:last-child {
+    color: var(--ink);
+    font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+    font-weight: 450;
+    line-height: 1.45;
+  }
+
+  .flow {
+    padding-top: clamp(40px, 4.5vw, 64px);
+    border-top: 1px solid var(--line);
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    row-gap: 20px;
+    padding-block: clamp(28px, 3vw, 44px);
+    border-top: 1px solid var(--line);
+  }
+  .step-text {
+    grid-column: 1 / span 4;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    column-gap: 16px;
+  }
+  .number {
+    color: var(--green);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 500;
+    line-height: 1.12;
+  }
+  .step-text p {
+    grid-column: 1 / -1;
+    max-width: 34rem;
+    margin: 0;
+  }
+  .media {
+    grid-column: 5 / -1;
+    min-width: 0;
+  }
+  .media--rules {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24%);
+    align-items: start;
+    gap: 16px;
+  }
+  .media--phones {
+    display: flex;
+    justify-content: center;
+    gap: clamp(12px, 4vw, 48px);
+    padding: clamp(16px, 3vw, 36px);
+    background: var(--pine);
+  }
+  .media--phones .phone {
+    flex: 0 1 216px;
+    min-width: 0;
+  }
+
+  .uses .grid {
+    row-gap: 28px;
+  }
+  .use {
+    grid-column: span 4;
+  }
+  .use p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  dl {
+    margin: 0 0 32px;
+    row-gap: 28px;
+  }
+  dl div {
+    grid-column: span 3;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    margin-bottom: 8px;
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .close {
+    align-items: end;
+    row-gap: 20px;
+    padding-block: clamp(36px, 4vw, 56px);
+    border-top: 1px solid var(--line);
+  }
+  .close h2 {
+    grid-column: 1 / span 7;
+    margin: 0;
+    font-size: clamp(min(2rem, 10vw), 4vw, 3.5rem);
+  }
+  .close div {
+    grid-column: 9 / -1;
+  }
+
+  @media (max-width: 1099px) {
+    dl div {
+      grid-column: span 6;
+    }
+  }
+
   @media (max-width: 899px) {
-    .hero h1,
-    .hero > p,
-    dl,
-    .routine h2,
-    .routine p,
-    .privacy p,
-    .privacy .button {
+    .hero-copy,
+    .hero-shots,
+    .step-text,
+    .media,
+    .close h2,
+    .close div {
       grid-column: 1 / -1;
     }
-    .privacy .button {
-      justify-self: start;
+    .use {
+      grid-column: span 6;
     }
-    .story .grid {
+  }
+
+  @media (max-width: 699px) {
+    .hero-shots,
+    .media:not(.media--phones) {
+      width: 100%;
+      max-width: 480px;
+    }
+    .stack {
+      padding: 0;
+    }
+    .stack .phone {
+      display: none;
+    }
+    .note {
+      min-height: 0;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    table,
+    tbody,
+    tr,
+    td {
       display: block;
     }
-    .story-visual {
-      z-index: 1;
-      top: 0;
-      height: 42svh;
-      margin-inline: calc(-1 * var(--gutter));
-      padding-block: 12px;
-      border-bottom: 1px solid rgb(241 243 238 / 0.18);
-      background: var(--pine);
+    tr {
+      padding-block: 14px;
+      border-top: 1px solid var(--line);
     }
-    .step {
-      min-height: 46svh;
+    td {
+      padding: 0;
+      border: 0;
     }
-    .step h3 {
-      font-size: clamp(2.25rem, min(14vw, 165cqi / var(--longest)), 5rem);
+    td:last-child {
+      margin-top: 4px;
+    }
+    .media--rules {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .frame--qr {
+      max-width: 260px;
+    }
+    .use,
+    dl div {
+      grid-column: 1 / -1;
     }
   }
 </style>
-
-<script>
-  import '../../../../scripts/qrda';
-</script>
